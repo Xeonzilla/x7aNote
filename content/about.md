@@ -44,7 +44,7 @@ outputs: ["html", "markdown"]
 
 ## 朋友与邻居
 
-亲爱的朋友们：[DailyMinz](https://zh.dailyminz.org/)，[Shadow3's Blog](https://shadow3aaa.github.io/)，[橙树志 | citydatum](https://citydatum.cn/)，[时歌的博客](https://www.lapis.cafe/)，[VnYzm的博客](https://vnyzm.top/)。
+亲爱的朋友们：[Neoluminos](https://blog.neoluminos.net/)，[Shadow3's Blog](https://shadow3aaa.github.io/)，[橙树志 | citydatum](https://citydatum.cn/)，[时歌的博客](https://www.lapis.cafe/)，[VnYzm的博客](https://vnyzm.top/)。
 
 有趣的邻居们：[Re:Linked](https://blog.outv.im/)，[Garden of Outlier](https://chlo.is/)，[極客死亡計劃](https://www.geedea.pro/)，[Taxodium](https://taxodium.ink/)，[伊布的夢](https://s4r.in/)，[ScaredCube's Site](https://sccube.link/)，[V-ISLAND](https://vonxxghost.xyz/)。
 
