@@ -25,8 +25,10 @@
 		{{ end }}
 	</div>
 	{{ with .Fragments.Headings }}
-		<h2 id="toc-heading">目录</h2>
-		{{ replace $.TableOfContents `<nav id="TableOfContents">` `<nav id="TableOfContents" aria-labelledby="toc-heading">` | safeHTML }}
+		<details class="toc">
+			<summary id="toc-heading">目录</summary>
+			{{ replace $.TableOfContents `<nav id="TableOfContents">` `<nav id="TableOfContents" aria-labelledby="toc-heading">` | safeHTML }}
+		</details>
 	{{ end }}
 	<div>
 		{{ .Content }}

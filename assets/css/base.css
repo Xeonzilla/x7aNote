@@ -108,15 +108,14 @@ img {
   block-size: auto;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+:is(h1, h2, h3, h4, h5, h6),
+.toc > summary {
   font-family:
     Georgia, "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif", "Source Han Serif SC",
     "Source Han Serif CN", source-han-serif-sc, ui-serif, serif;
+}
+
+:is(h1, h2, h3, h4, h5, h6) {
   /* Display-size text takes tighter leading than the body value it would inherit. */
   line-height: var(--line-height-compact);
   margin-block: calc(1.5 * var(--space-flow)) var(--space-flow);
@@ -251,7 +250,7 @@ a,
   }
 }
 
-:where(a, button, input, textarea, select, pre, .table-scroll):focus-visible {
+:where(a, button, input, textarea, select, pre, .table-scroll, .toc > summary):focus-visible {
   outline: 2px solid var(--color-accent-strong);
   outline-offset: 0.25em;
 }

@@ -22,6 +22,68 @@ h1:has(+ .article-meta) {
   }
 }
 
+/* Collapsed by default so a long outline no longer pushes the article below the first screen. */
+.toc {
+  margin-block: var(--space-flow);
+  border-block: 1px solid var(--color-border);
+  font-size: var(--font-size-reduced);
+
+  & > summary {
+    min-block-size: 44px;
+    align-content: center;
+    padding-block: var(--space-xs);
+    color: var(--color-accent);
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-accent-strong);
+      }
+    }
+  }
+
+  & ul {
+    margin-block: 0;
+    padding-inline-start: 1em;
+    list-style: none;
+  }
+
+  & > nav > ul {
+    margin-block-end: var(--space-s);
+    padding-inline-start: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    & > summary {
+      transition: color 150ms;
+    }
+
+    &::details-content {
+      display: grid;
+      grid-template-rows: minmax(0, 0fr);
+      overflow: clip;
+      transition: 150ms ease-out;
+      transition-property: grid-template-rows, content-visibility;
+      transition-behavior: normal, allow-discrete;
+    }
+
+    &[open]::details-content {
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    /* Keep links out of the tab order while the closing panel is still visible. */
+    &:not([open])::details-content {
+      interactivity: inert;
+    }
+
+    /* Reveal the focused link and its outline even mid-expansion. */
+    &[open]:has(> nav:focus-within)::details-content {
+      overflow: visible;
+      transition: none;
+    }
+  }
+}
+
 .comment-date {
   white-space: nowrap;
 }
