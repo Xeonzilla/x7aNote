@@ -314,10 +314,6 @@ textarea.message-form-control {
   cursor: pointer;
 }
 
-.footer-nav > nav {
-  flex-direction: column;
-  align-items: flex-start;
-}
 
 @media (min-width: 54em) {
   .message-form-grid,

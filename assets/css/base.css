@@ -263,9 +263,14 @@ a,
 
   & > nav {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-s);
     justify-content: space-between;
   }
+}
+
+footer.page-nav {
+  margin-block: var(--space-l) 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
