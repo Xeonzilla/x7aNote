@@ -61,9 +61,11 @@
 			{{- end }}
 			<div class="message-form-wide">
 				<label class="message-form-label" for="message-content-{{ $postSlug }}">留言内容（支持Markdown语法）</label>
-				<textarea class="message-form-control" id="message-content-{{ $postSlug }}" name="message" dir="auto" rows="6" maxlength="10000" required></textarea>
+				<div class="message-form-composer">
+					<textarea class="message-form-control" id="message-content-{{ $postSlug }}" name="message" dir="auto" rows="6" maxlength="10000" required></textarea>
+					<button class="message-form-submit">发送留言</button>
+				</div>
 			</div>
 		</div>
-		<button class="message-form-submit">发送留言</button>
 	</form>
 </section>

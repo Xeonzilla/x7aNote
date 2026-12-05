@@ -259,21 +259,32 @@ body:has(.image-zoom-popover:popover-open) {
   color: var(--color-muted);
 }
 
+.message-form-control,
+.message-form-composer {
+  --control-border-width: 1px;
+
+  /* Flexoki base-500 gives the interactive boundary at least 3:1 against paper. */
+  border: var(--control-border-width) solid oklch(61.7% 0.008 88.7);
+  transition: border-color 150ms;
+
+  @media (prefers-reduced-motion: reduce) {
+    & {
+      transition: none;
+    }
+  }
+}
+
 .message-form-control {
   --control-padding-block: 0.25em;
-  --control-border-width: 1px;
 
   inline-size: 100%;
   min-block-size: 44px;
   padding-block: var(--control-padding-block);
   padding-inline: 0.5em;
-  /* Flexoki base-500 gives the interactive boundary at least 3:1 against paper. */
-  border: var(--control-border-width) solid oklch(61.7% 0.008 88.7);
   background: transparent;
   color: inherit;
   font: inherit;
   font-size: 1rem;
-  transition: border-color 150ms;
 
   &:is(input, select) {
     /* Native selects calculate their intrinsic height differently from text inputs. */
@@ -283,17 +294,26 @@ body:has(.image-zoom-popover:popover-open) {
   &:focus-visible {
     border-color: var(--color-accent-strong);
   }
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    & {
-      transition: none;
+.message-form-composer {
+  &:has(> textarea:focus-visible) {
+    border-color: var(--color-accent-strong);
+    outline: 2px solid var(--color-accent-strong);
+    outline-offset: 0.25em;
+  }
+
+  & > textarea {
+    display: block;
+    border: 0;
+    resize: vertical;
+
+    &:focus-visible {
+      outline: none;
     }
   }
 }
 
-textarea.message-form-control {
-  resize: vertical;
-}
 
 /* User-selected and entered values stay at body size. */
 .message-form-option {
@@ -303,17 +323,22 @@ textarea.message-form-control {
 .message-form-submit {
   display: block;
   inline-size: fit-content;
-  margin-block-start: var(--space-flow);
-  margin-inline-start: auto;
+  margin-block: 0;
+  margin-inline: auto 0;
   /* Matches the 44px touch target of the sibling form controls. */
   min-block-size: 44px;
-  padding: 0.25em 0;
+  padding-block: 0.25em;
+  padding-inline: 0.5em;
   border: 0;
   background: transparent;
   font: inherit;
   cursor: pointer;
-}
 
+  &:focus-visible {
+    /* Inset the focus ring inside the corner-flush button so it clears both the composer border and label. */
+    outline-offset: -0.25em;
+  }
+}
 
 @media (min-width: 54em) {
   .message-form-grid,
