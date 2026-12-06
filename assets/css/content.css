@@ -28,6 +28,8 @@ h1:has(+ .article-meta) {
   font-size: var(--font-size-reduced);
 
   & > summary {
+    inline-size: fit-content;
+    min-inline-size: 44px;
     min-block-size: 44px;
     align-content: center;
     padding-block: var(--space-xs);
