@@ -11,9 +11,7 @@
 {{- $mailtoHref := printf "mailto:%s?%s" $messageEmail $mailtoQuery -}}
 <section>
 	<h2>留言</h2>
-	<p>读完后如果想补充、回应或私下联系，可以<a href="{{ $mailtoHref | safeURL }}">发一封邮件给我</a>，也可以使用下方表单。公开留言会在阅读后整理为文章下方的评论，无需填写邮箱；如有回复，我会在评论中回复。私密留言不会在站点展示，可以留下邮箱；如有回复，我会通过邮件联系你。</p>
-	<p>邮件链接会尝试打开你的默认邮件应用，并自动带上文章标题和标识；如果没有为mailto链接配置默认程序，也可以直接写信到{{ $messageEmail }}。</p>
-	<p>表单内容会提交到第三方服务<a href="https://www.staticforms.dev/" target="_blank" rel="nofollow noreferrer" aria-label="Static Forms（在新标签页打开）">Static Forms</a>，由它转发到我的邮箱；如果不希望数据经过第三方，请使用邮件。</p>
+	<p>读完后如果想补充、回应或私下联系，可以<a href="{{ $mailtoHref | safeURL }}">发邮件</a>（会自动带上文章信息，也可直接写信到{{ $messageEmail }}），或使用下方表单。公开留言会在阅读后整理为文章下方的评论，如有回复也会写在评论中；私密留言不会展示，留下邮箱便于我通过邮件回复。表单经第三方服务<a href="https://www.staticforms.dev/" target="_blank" rel="nofollow noreferrer" aria-label="Static Forms（在新标签页打开）">Static Forms</a>转发，不希望数据经过第三方请使用邮件。</p>
 	<form class="message-form" method="post" action="https://api.staticforms.dev/submit">
 		<input type="hidden" name="apiKey" value="{{ site.Params.message_form.api_key }}">
 		<input type="hidden" name="redirectTo" value="{{ $formSuccessURL }}">
