@@ -1,0 +1,115 @@
+.image-zoom-trigger {
+  display: block;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+
+  & > img {
+    display: block;
+  }
+}
+
+.image-zoom-popover {
+  position: fixed;
+  inset: 0;
+  inline-size: 100vw;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+
+  /* Literal OKLCH (Flexoki paper at 90%) because older browsers do not inherit custom properties into ::backdrop. */
+  &::backdrop {
+    background: oklch(99% 0.016 95.2 / 90%);
+  }
+
+  /* TODO: Replace fade with bidirectional popover transitions once interoperable across the baseline. */
+  @media (prefers-reduced-motion: no-preference) {
+    &:popover-open {
+      &::backdrop,
+      & .image-zoom-dismiss > img {
+        animation: fade-in 150ms ease-out both;
+      }
+    }
+  }
+}
+
+/* Without Popover API support, fixed overlays render permanently on load and block the page.
+   Keep top-level (target browsers predate nesting) and after the base rule so display: none wins. */
+@supports not selector(:popover-open) {
+  .image-zoom-popover {
+    display: none;
+  }
+}
+
+.image-zoom-dismiss {
+  display: grid;
+  /* Constrain the grid track so oversized images shrink to the viewport instead of expanding the cell. */
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  padding-block: max(var(--page-gutter), env(safe-area-inset-top, 0px))
+    max(var(--page-gutter), env(safe-area-inset-bottom, 0px));
+  padding-inline: max(var(--page-gutter), env(safe-area-inset-left, 0px))
+    max(var(--page-gutter), env(safe-area-inset-right, 0px));
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+
+  &:focus-visible {
+    outline: none;
+
+    & > img {
+      outline: 2px solid var(--color-accent-strong);
+      outline-offset: 0.25em;
+    }
+  }
+
+  & > img {
+    display: block;
+    inline-size: auto;
+    block-size: auto;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+  }
+}
+
+body:has(.image-zoom-popover:popover-open) {
+  overflow: hidden;
+}
+
+.image-row {
+  margin-block: var(--space-flow);
+  margin-inline: auto;
+
+  & > .image-row-items {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-s);
+
+    & > .image-row-item {
+      /* Proportional flex-grow from per-page generated ratio classes keeps row images equal in height. */
+      flex: var(--image-row-ratio, 1) 1 0;
+      min-inline-size: 0;
+      margin: 0;
+
+      & > .image-zoom-trigger,
+      & > .image-zoom-trigger > img {
+        inline-size: 100%;
+      }
+
+      & > figcaption {
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+}

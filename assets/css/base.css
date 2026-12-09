@@ -1,7 +1,6 @@
 @keyframes fade-in {
   from {
-    /* Non-zero floor: a fully transparent first frame withholds first-contentful-paint for as long as
-       it animates, which Lighthouse and synthetic monitors read as a page that never rendered. */
+    /* Non-zero start avoids delaying first-contentful-paint while main fades in. */
     opacity: 0.01;
   }
 
@@ -17,16 +16,16 @@
 }
 
 html {
-  /* Rounded Flexoki cyan-700, cyan-850, paper, black, base-300, and base-700 in OKLCH. */
+  /* Flexoki palette (cyan-700, cyan-850, paper, black, base-300, base-700). */
   --color-accent: oklch(48.3% 0.075 187.6);
   --color-accent-strong: oklch(33.7% 0.047 188.8);
   --color-paper: oklch(99% 0.016 95.2);
   --color-ink: oklch(17% 0.002 17.3);
   --color-border: oklch(77.2% 0.013 96.5);
   --color-muted: oklch(45.3% 0.005 91.5);
-  /* A shade between Flexoki paper and base-50 keeps 700-step syntax colors at APCA Lc 75. */
+  /* Between Flexoki paper and base-50 to keep 700-step syntax colors at APCA Lc 75. */
   --color-code-surface: oklch(97.5% 0.015 94.2);
-  /* One source for the text column, shared by main and the skip link that precedes it. */
+  /* Shared by main and .skip-link so the skip link aligns with the text column. */
   --content-measure: 46em;
   --font-size-reduced: 0.9rem;
   --font-size-small: 0.8rem;
@@ -48,11 +47,16 @@ html {
   accent-color: var(--color-accent-strong);
   color-scheme: light;
   overflow-wrap: break-word;
-  scroll-behavior: smooth;
   scrollbar-gutter: stable;
   scroll-padding-block-start: 3rlh;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+
+  @media (prefers-reduced-motion: no-preference) {
+    & {
+      scroll-behavior: smooth;
+    }
+  }
 }
 
 body {
@@ -62,42 +66,50 @@ body {
   text-wrap: pretty;
 }
 
-/* In flow, so the focused link takes a real row on the text column's left edge and overlaps nothing. */
+/* Keep in flow so the focused link never overlaps page content. */
 .skip-link {
   display: block;
   inline-size: fit-content;
   block-size: 0;
   overflow: hidden;
   margin-inline-start: max(var(--page-gutter), calc((100% - var(--content-measure)) / 2));
-  transition:
-    block-size 150ms ease-out,
-    color 150ms,
-    text-decoration-color 150ms;
 
   &:focus-visible {
     block-size: 1lh;
-    /* Clearance for the focus ring, which paints 0.25em + 2px above the box at the viewport's top edge.
-       It must not animate: a transitioning margin leaves the ring clipped for the first ~60ms. */
+    /* Clear the top focus ring (0.25em + 2px); do not animate, or the ring clips during reveal. */
     margin-block-start: var(--space-s);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    & {
+      transition:
+        block-size 150ms ease-out,
+        color 150ms,
+        text-decoration-color 150ms;
+    }
   }
 }
 
 main {
   inline-size: min(100%, calc(var(--content-measure) + var(--page-gutter) + var(--page-gutter)));
   margin-inline: auto;
-  /* The page-end break tops the rhythm ladder: flow, 1.5x heading, 3x here. */
+  /* Strongest break in the vertical rhythm (flow < 1.5x heading < 3x page end). */
   padding-block-end: calc(3 * var(--space-flow));
   padding-inline: max(var(--page-gutter), env(safe-area-inset-left, 0px))
     max(var(--page-gutter), env(safe-area-inset-right, 0px));
-  /* main carries every page's content, so its animation start value is the first frame a reader or a
-     render metric ever sees. Keep it above zero when changing the shared fade-in. */
-  animation: fade-in 300ms ease-out both;
+
+  @media (prefers-reduced-motion: no-preference) {
+    & {
+      animation: fade-in 300ms ease-out both;
+    }
+  }
 }
 
 .is-narrow-page {
   --content-measure: 34em;
 }
 
+/* Prevent sub/superscripts from inflating line height. */
 sub,
 sup {
   line-height: 0;
@@ -116,7 +128,6 @@ img {
 }
 
 :is(h1, h2, h3, h4, h5, h6) {
-  /* Display-size text takes tighter leading than the body value it would inherit. */
   line-height: var(--line-height-compact);
   margin-block: calc(1.5 * var(--space-flow)) var(--space-flow);
   text-wrap: balance;
@@ -138,19 +149,18 @@ pre {
   font-size: var(--font-size-reduced);
 }
 
-/* Indents land on the body's 1rem CJK character grid, so list and quote text sit under a column of
-   the text above. The UA's 40px list indent matches two cells only at the smallest root size. */
+/* Align indents to the 1rem CJK grid; the UA 40px default only matches at the smallest root size. */
 ul,
 ol {
   padding-inline-start: 2rem;
 }
 
-/* The rule already marks the quote, so its text needs one cell of indent, not the traditional two. */
+/* Border plus padding totals one 1rem CJK cell; the border itself already signals the quote. */
 blockquote {
   margin-inline: 0;
   border-inline-start: 0.25em solid var(--color-border);
   padding-inline-start: calc(1rem - 0.25em);
-  /* Smaller text on a longer measure than body text, so leading scales up with it. */
+  /* Reduced font size lengthens the measure in characters, so widen leading to compensate. */
   line-height: 1.75;
 }
 
@@ -168,19 +178,17 @@ pre {
     "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "Ubuntu Mono", Monaco, monospace;
 }
 
-/* Inline code scales with its surrounding text; block quotes and pre keep root-pinned size.
-   No block padding, so a code-bearing line keeps the body leading. */
+/* Scale with surrounding text via em, and omit block padding to preserve line height. */
 :not(pre) > code {
   font-size: 0.9em;
   padding-inline: 0.2em;
   background-color: var(--color-code-surface);
-  /* Long inline code wraps mid-flow; keep the padding on each fragment. */
+  /* Keep inline padding on each line when inline code wraps. */
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 
-/* Full width, not fit-content: a shrink-wrapped surface would ragged-edge the column. The surface
-   marks the block and its Latin monospace sits off the CJK grid, so a small inset is enough. */
+/* Small inset suffices because the background surface already separates monospace blocks from CJK flow. */
 pre {
   padding: 0.6em;
   overflow-x: auto;
@@ -222,21 +230,27 @@ table {
   }
 }
 
+/* Keep .message-form-submit coupled to links so its states share one source of truth. */
 a,
 .message-form-submit {
   color: var(--color-accent);
   text-decoration-line: underline;
   text-decoration-color: transparent;
   text-underline-offset: 0.2em;
-  transition:
-    color 150ms,
-    text-decoration-color 150ms;
 
   &:focus-visible {
     text-decoration-color: currentColor;
   }
 
-  /* Only the primary input can hover; on touch this avoids the sticky-hover state. */
+  @media (prefers-reduced-motion: no-preference) {
+    & {
+      transition:
+        color 150ms,
+        text-decoration-color 150ms;
+    }
+  }
+
+  /* Avoid sticky hover on touch devices. */
   @media (hover: hover) {
     &:hover {
       color: var(--color-accent-strong);
@@ -252,6 +266,7 @@ a,
   }
 }
 
+/* Zero specificity via :where() so components can override outline rules cleanly. */
 :where(a, button, input, textarea, select, pre, .table-scroll, .toc > summary):focus-visible {
   outline: 2px solid var(--color-accent-strong);
   outline-offset: 0.25em;
@@ -271,21 +286,4 @@ a,
 
 footer.page-nav {
   margin-block: var(--space-l) 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  main {
-    animation: none;
-  }
-
-  /* .skip-link carries the class specificity that would otherwise outrank the bare a rule. */
-  a,
-  .skip-link,
-  .message-form-submit {
-    transition: none;
-  }
 }

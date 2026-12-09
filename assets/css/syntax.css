@@ -1,5 +1,6 @@
-/* Rounded Flexoki 700 accents in OKLCH, with 800 variants and 50-step diff backgrounds. */
+/* Flexoki 700 syntax accents, 800 variants, and 50-step diff backgrounds (paired with --color-code-surface). */
 .chroma {
+  /* Prevent mobile browsers from inflating monospace text inside horizontally scrollable blocks. */
   text-size-adjust: none;
 
   & .err {

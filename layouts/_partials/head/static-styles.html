@@ -1,4 +1,4 @@
-{{- $styles := slice "css/base.css" "css/content.css" "css/listing.css" "css/syntax.css" "css/image-row.css" -}}
+{{- $styles := slice "css/base.css" "css/listing.css" "css/article.css" "css/media.css" "css/message-form.css" "css/syntax.css" -}}
 {{- $resources := slice -}}
 {{- range $stylePath := $styles }}
 	{{- with resources.Get $stylePath }}
@@ -11,6 +11,20 @@
 			"expected" "a CSS asset file"
 			"got" "<not found>"
 			"fix" "restore the asset file or update the stylesheet list in layouts/_partials/head/static-styles.html"
+		)
+		-}}
+	{{- end }}
+{{- end }}
+{{- range resources.Match "css/*.css" }}
+	{{- $assetPath := strings.TrimPrefix "/" .Name -}}
+	{{- if not (in $styles $assetPath) }}
+		{{- partial "fail.html" (dict
+			"area" "asset"
+			"problem" "unlisted stylesheet asset"
+			"location" (printf "assets/%s" $assetPath)
+			"expected" "every CSS file under assets/css to be listed in layouts/_partials/head/static-styles.html"
+			"got" $assetPath
+			"fix" "add the stylesheet to $styles in layouts/_partials/head/static-styles.html or remove the unused file"
 		)
 		-}}
 	{{- end }}

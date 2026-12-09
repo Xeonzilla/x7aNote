@@ -1,0 +1,150 @@
+.message-form {
+  font-size: var(--font-size-reduced);
+}
+
+.message-form-honeypot {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.message-form-grid,
+.message-form-options {
+  display: grid;
+}
+
+.message-form-grid {
+  gap: var(--space-flow) var(--space-m);
+}
+
+.message-form-fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  & > legend {
+    padding: 0;
+  }
+}
+
+.message-form-options {
+  gap: var(--space-xs) var(--space-m);
+}
+
+.message-form-label {
+  color: var(--color-muted);
+}
+
+.message-form-control,
+.message-form-composer {
+  --control-border-width: 1px;
+
+  /* Flexoki base-500 gives the interactive boundary at least 3:1 against paper. */
+  border: var(--control-border-width) solid oklch(61.7% 0.008 88.7);
+
+  @media (prefers-reduced-motion: no-preference) {
+    & {
+      transition: border-color 150ms;
+    }
+  }
+}
+
+.message-form-control {
+  --control-padding-block: 0.25em;
+
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-block: var(--control-padding-block);
+  padding-inline: 0.5em;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+
+  &:is(input, select) {
+    /* Native selects calculate their intrinsic height differently from text inputs. */
+    block-size: calc(1lh + 2 * (var(--control-padding-block) + var(--control-border-width)));
+  }
+
+  &[name="replyto"] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &:focus-visible {
+    border-color: var(--color-accent-strong);
+  }
+}
+
+.message-form-composer {
+  &:has(> textarea:focus-visible) {
+    border-color: var(--color-accent-strong);
+    outline: 2px solid var(--color-accent-strong);
+    outline-offset: 0.25em;
+  }
+
+  & > textarea {
+    display: block;
+    border: 0;
+    resize: vertical;
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+}
+
+/* Keep top-level: Hugo's CSS minifier strips spaces around "+" inside calc() within nested @supports. */
+@supports (field-sizing: content) {
+  .message-form-composer > textarea {
+    field-sizing: content;
+    /* field-sizing: content ignores rows="6"; match its 6-line border-box height (border is 0). */
+    min-block-size: calc(6lh + 2 * var(--control-padding-block));
+    /* Use svh to avoid mobile toolbar jumps, capped at 3x the initial height. */
+    max-block-size: min(60svh, calc(18lh + 2 * var(--control-padding-block)));
+    resize: none;
+  }
+}
+
+/* Override .message-form's reduced size so selectable option text stays at body size. */
+.message-form-option {
+  font-size: 1rem;
+}
+
+.message-form-submit {
+  display: block;
+  inline-size: fit-content;
+  margin-block: 0;
+  margin-inline: auto 0;
+  /* Matches the 44px touch target of the sibling form controls. */
+  min-block-size: 44px;
+  padding-block: 0.25em;
+  padding-inline: 0.5em;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    /* Inset the focus ring inside the corner-flush button so it clears both the composer border and label. */
+    outline-offset: -0.25em;
+  }
+}
+
+@media (width >= 54em) {
+  .message-form-grid,
+  .message-form-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .message-form-wide {
+    grid-column: 1 / -1;
+  }
+}

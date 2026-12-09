@@ -1,7 +1,7 @@
 .article-grid,
 .compact-list-grid {
   display: grid;
-  /* Gaps answer to the page gutter that bounds them; ch would drift with the reader's font. */
+  /* Match the page gutter rather than ch, which drifts with the reader's font. */
   gap: var(--page-gutter);
   margin-block-start: var(--space-m);
 
@@ -11,12 +11,12 @@
 
   @media (width >= 72em) {
     grid-template-columns: repeat(3, 1fr);
-    /* Three columns never fill the viewport, so cards can exceed the gutter. */
+    /* Three columns leave spare width, allowing wider separation than the edge gutter. */
     column-gap: var(--space-l);
   }
 }
 
-/* Every card is a direct child of an article grid, so it always lines up with its neighbors. */
+/* Span 3 subgrid rows so title, date, and tags align across neighboring cards. */
 .article-card {
   display: grid;
   grid-row: span 3;
@@ -26,7 +26,7 @@
 
   & > .article-card-title {
     margin-block: 0;
-    /* Between body text and the 1.5rem site title: cards rank below the page's own heading. */
+    /* Step below the 1.5rem site title to preserve heading hierarchy. */
     font-size: 1.3rem;
     line-height: var(--line-height-compact);
   }
@@ -42,6 +42,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--space-s);
+    /* Reserve one line so tagless cards keep uniform subgrid row height. */
     min-block-size: 1lh;
     margin-block-start: var(--space-xs);
     font-size: var(--font-size-small);
@@ -97,8 +98,7 @@
     font-size: var(--font-size-reduced);
   }
 
-  /* Extra space above only, so each heading joins the group it introduces; a year directly under
-     its section heading stays attached to it. */
+  /* Top margin only so headings attach to their own group, including year subheadings right under h2. */
   & > .index-section-heading {
     grid-column: 1 / -1;
     margin-block: 0;
