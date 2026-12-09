@@ -1,4 +1,3 @@
-{{- .Page.Store.Set "hasCodeBlock" true -}}
 {{- $options := dict "hl_inline" true -}}
 {{- if eq .Type "astro" -}}
 	{{- $options = dict "hl_inline" true "type" "html" -}}

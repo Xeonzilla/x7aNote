@@ -1,34 +1,9 @@
 {{- partialCached "head/css-token-check.html" site "css-token-check" -}}
-{{- $styles := slice "css/base.css" -}}
-{{- if .IsPage -}}
-	{{- $styles = $styles | append "css/content.css" -}}
-{{- else if or .IsHome (eq .Kind "term") (eq .Kind "taxonomy") -}}
-	{{- $styles = $styles | append "css/listing.css" -}}
-{{- end -}}
-{{- partialCached "head/static-styles.html" (dict "styles" $styles) (delimit $styles "|") -}}
-{{/* Code block hooks mark pages that need Chroma token styles. */}}
-{{- if .IsPage }}
-	{{/* Render content before reading values populated by render hooks. */}}
-	{{- $noop := .Content -}}
-	{{- $hasCodeBlock := .Store.Get "hasCodeBlock" -}}
-	{{- if and (not $hasCodeBlock) (eq .Section "posts") -}}
-		{{- $commentsByPost := partialCached "comments/index.html" site "comments-index" -}}
-		{{- $comments := default (slice) (index $commentsByPost .File.ContentBaseName) -}}
-		{{- range $comments -}}
-			{{- $noop := .Content -}}
-			{{- if .Store.Get "hasCodeBlock" -}}
-				{{- $hasCodeBlock = true -}}
-				{{- break -}}
-			{{- end -}}
-		{{- end -}}
-	{{- end -}}
-	{{- if $hasCodeBlock }}
-		{{- partialCached "head/static-styles.html" (dict "styles" (slice "css/syntax.css")) "css/syntax.css" -}}
-	{{- end }}
-{{- end }}
-{{/* Load image-row CSS only where its selector-dependent layout is needed. */}}
+{{- partialCached "head/static-styles.html" site "static-styles" -}}
+{{/* Per-page image-row ratios stay external to satisfy the strict CSP. */}}
 {{- if .HasShortcode "image-row" }}
-	{{- partialCached "head/static-styles.html" (dict "styles" (slice "css/image-row.css")) "css/image-row.css" -}}
+	{{/* Render content before reading ratio classes populated by image render hooks. */}}
+	{{- $noop := .Content -}}
 	{{- with .Store.GetSortedMapValues "imageRowRatios" }}
 		{{- $ratioRules := slice -}}
 		{{- range . }}
