@@ -151,13 +151,12 @@ h1:has(+ .article-meta) {
   }
 
   /* TODO: Replace this fade with approximate source motion using CSS Anchor Positioning or interoperable bidirectional Popover transitions when the browser baseline allows it. */
-  &:popover-open {
-    &::backdrop {
-      animation: fade-in 150ms ease-out both;
-    }
-
-    & .image-zoom-dismiss > img {
-      animation: fade-in 150ms ease-out both;
+  @media (prefers-reduced-motion: no-preference) {
+    &:popover-open {
+      &::backdrop,
+      & .image-zoom-dismiss > img {
+        animation: fade-in 150ms ease-out both;
+      }
     }
   }
 }
@@ -179,10 +178,10 @@ h1:has(+ .article-meta) {
   place-items: center;
   inline-size: 100%;
   block-size: 100%;
-  padding-block-start: max(var(--page-gutter), env(safe-area-inset-top, 0px));
-  padding-block-end: max(var(--page-gutter), env(safe-area-inset-bottom, 0px));
-  padding-inline-start: max(var(--page-gutter), env(safe-area-inset-left, 0px));
-  padding-inline-end: max(var(--page-gutter), env(safe-area-inset-right, 0px));
+  padding-block: max(var(--page-gutter), env(safe-area-inset-top, 0px))
+    max(var(--page-gutter), env(safe-area-inset-bottom, 0px));
+  padding-inline: max(var(--page-gutter), env(safe-area-inset-left, 0px))
+    max(var(--page-gutter), env(safe-area-inset-right, 0px));
   border: 0;
   background: transparent;
   cursor: zoom-out;
@@ -207,13 +206,6 @@ h1:has(+ .article-meta) {
 
 body:has(.image-zoom-popover:popover-open) {
   overflow: hidden;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .image-zoom-popover:popover-open::backdrop,
-  .image-zoom-popover:popover-open .image-zoom-dismiss > img {
-    animation: none;
-  }
 }
 
 .message-form {
@@ -353,7 +345,7 @@ body:has(.image-zoom-popover:popover-open) {
   }
 }
 
-@media (min-width: 54em) {
+@media (width >= 54em) {
   .message-form-grid,
   .message-form-options {
     grid-template-columns: repeat(2, minmax(0, 1fr));

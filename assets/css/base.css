@@ -87,8 +87,8 @@ main {
   margin-inline: auto;
   /* The page-end break tops the rhythm ladder: flow, 1.5x heading, 3x here. */
   padding-block-end: calc(3 * var(--space-flow));
-  padding-inline-start: max(var(--page-gutter), env(safe-area-inset-left, 0px));
-  padding-inline-end: max(var(--page-gutter), env(safe-area-inset-right, 0px));
+  padding-inline: max(var(--page-gutter), env(safe-area-inset-left, 0px))
+    max(var(--page-gutter), env(safe-area-inset-right, 0px));
   /* main carries every page's content, so its animation start value is the first frame a reader or a
      render metric ever sees. Keep it above zero when changing the shared fade-in. */
   animation: fade-in 300ms ease-out both;

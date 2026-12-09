@@ -5,11 +5,11 @@
   gap: var(--page-gutter);
   margin-block-start: var(--space-m);
 
-  @media (min-width: 36em) {
+  @media (width >= 36em) {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  @media (min-width: 72em) {
+  @media (width >= 72em) {
     grid-template-columns: repeat(3, 1fr);
     /* Three columns never fill the viewport, so cards can exceed the gutter. */
     column-gap: var(--space-l);
@@ -112,13 +112,13 @@
     margin-block-start: var(--page-gutter);
   }
 
-  @media (min-width: 36em) {
+  @media (width >= 36em) {
     & > :is(.index-section-nav, .index-site-links) {
       grid-column: 2;
     }
   }
 
-  @media (min-width: 72em) {
+  @media (width >= 72em) {
     & > .index-site-links {
       grid-column: 3;
     }
