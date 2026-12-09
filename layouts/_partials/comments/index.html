@@ -1,4 +1,4 @@
-{{- /* Build and validate the comment index shared by rendering and style detection. */ -}}
+{{- /* Build and validate the site-wide comment index once for cached lookup during rendering. */ -}}
 {{- $commentsByPost := dict -}}
 {{- with site.GetPage "comments" -}}
 	{{- range .RegularPagesRecursive -}}
