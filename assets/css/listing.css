@@ -63,7 +63,8 @@
 
 .article-card > .article-card-date,
 .tag-count,
-.index-section-heading {
+.index-section-heading,
+.index-section-desc time {
   font-variant-numeric: tabular-nums;
 }
 
@@ -102,6 +103,22 @@
   & > .index-section-heading {
     grid-column: 1 / -1;
     margin-block: 0;
+  }
+
+  & > .index-section-desc {
+    grid-column: 1 / -1;
+    /* Pull the section note closer to its heading while keeping the full grid gap before cards. */
+    margin-block: calc(var(--space-xs) - var(--page-gutter)) 0;
+    color: var(--color-muted);
+    font-size: var(--font-size-reduced);
+
+    & > p {
+      margin-block: 0;
+    }
+
+    & > p + p {
+      margin-block-start: var(--space-xs);
+    }
   }
 
   & > h2.index-section-heading {

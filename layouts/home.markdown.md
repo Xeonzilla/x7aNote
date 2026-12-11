@@ -28,6 +28,17 @@ HTML pages are canonical for human readers and use trailing slashes, such as {{ 
 {{ range $collections.latestPosts -}}
 - [{{ .Title }}]({{ (.OutputFormats.Get "markdown").Permalink }}) ({{ .Date.Format "2006-01-02" }})
 {{ end }}
+{{ if $collections.featuredPosts -}}
+## 推荐阅读
+{{ with $collections.featuredMeta }}
+{{ .date }}由{{ .model }}选读：
+
+{{ .note }}
+{{ end }}
+{{ range $collections.featuredPosts -}}
+- [{{ .Title }}]({{ (.OutputFormats.Get "markdown").Permalink }}) ({{ .Date.Format "2006-01-02" }})
+{{ end }}
+{{ end -}}
 ## 最近更新
 
 {{ range $collections.recentlyUpdatedPosts -}}
