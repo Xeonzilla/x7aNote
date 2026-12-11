@@ -17,6 +17,9 @@
 
 	<nav class="index-section-nav" aria-label="首页分区">
 		<a href="#latest">最近发布</a>
+		{{ if $collections.featuredPosts }}
+			<a href="#featured">推荐阅读</a>
+		{{ end }}
 		<a href="#updated">最近更新</a>
 		<a href="#others">其他文章</a>
 	</nav>
@@ -31,6 +34,19 @@
 	<h2 class="index-section-heading" id="latest">最近发布</h2>
 	{{ range $collections.latestPosts }}
 		{{ partial "posts/article-card.html" (dict "page" . "date" .Date "anchorID" (.File.ContentBaseName | anchorize)) }}
+	{{ end }}
+
+	{{ with $collections.featuredPosts }}
+		<h2 class="index-section-heading" id="featured">推荐阅读</h2>
+		{{ with $collections.featuredMeta }}
+			<div class="index-section-desc">
+				<p><time datetime="{{ .date }}">{{ .date }}</time>由{{ .model }}选读：</p>
+				<p>{{ .note }}</p>
+			</div>
+		{{ end }}
+		{{ range . }}
+			{{ partial "posts/article-card.html" (dict "page" . "date" .Date "anchorID" (.File.ContentBaseName | anchorize)) }}
+		{{ end }}
 	{{ end }}
 
 	<h2 class="index-section-heading" id="updated">最近更新</h2>

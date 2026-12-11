@@ -1,7 +1,123 @@
 {{- /* Home page post collections shared by the HTML page and its Markdown alternate. */ -}}
 {{- $posts := (site.GetPage "/posts").RegularPages.ByDate.Reverse -}}
-{{/* Counts are calibrated for a 3x3 latest grid and one recent-update row on three-column layouts. */ -}}
-{{- $latestPosts := first 9 $posts -}}
+{{/* Counts are calibrated for three single-row groups (latest, featured, updated) on three-column layouts. */ -}}
+{{- $latestPosts := first 3 $posts -}}
+{{- $featuredPosts := where $posts "Params.featured" true -}}
+{{- $featuredMeta := dict -}}
+{{- if and (ne (len $featuredPosts) 0) (ne (len $featuredPosts) 3) -}}
+	{{- partial "fail.html" (dict
+		"area" "content"
+		"problem" "invalid featured post count"
+		"location" .File.Path
+		"expected" "0 or 3 posts with featured = true"
+		"got" (printf "%d featured posts" (len $featuredPosts))
+		"fix" "keep featured: true on exactly 3 posts, or remove it from all posts"
+	)
+	-}}
+{{- end -}}
+{{- range intersect $latestPosts $featuredPosts -}}
+	{{- partial "fail.html" (dict
+		"area" "content"
+		"problem" "featured post overlaps with latest posts"
+		"location" .File.Path
+		"expected" "featured posts outside the 3 latest posts"
+		"got" "featured = true on one of the 3 latest posts"
+		"fix" "remove featured from this post and pick an older original post"
+	)
+	-}}
+{{- end -}}
+{{- if isset .Params "featured" -}}
+	{{- if eq (len $featuredPosts) 0 -}}
+		{{- partial "fail.html" (dict
+			"area" "content"
+			"problem" "featured metadata set without featured posts"
+			"location" .File.Path
+			"expected" "3 featured posts when featured metadata is set"
+			"got" "0 featured posts with featured metadata in content/_index.md"
+			"fix" "mark 3 posts with featured: true or remove featured from content/_index.md"
+		)
+		-}}
+	{{- else -}}
+		{{- $rawFeatured := index .Params "featured" -}}
+		{{- if not (reflect.IsMap $rawFeatured) -}}
+			{{- partial "fail.html" (dict
+				"area" "content"
+				"problem" "invalid featured front matter type"
+				"location" .File.Path
+				"expected" "a mapping with date, model, and note"
+				"got" (printf "%T value %q" $rawFeatured (printf "%v" $rawFeatured))
+				"fix" "set featured in content/_index.md to a mapping with date, model, and note"
+			)
+			-}}
+		{{- else -}}
+			{{- $featuredDate := "" -}}
+			{{- if isset $rawFeatured "date" -}}
+				{{- $rawDate := index $rawFeatured "date" -}}
+				{{- if eq (printf "%T" $rawDate) "time.Time" -}}
+					{{- $featuredDate = $rawDate.Format "2006-01-02" -}}
+				{{- else if and (eq (printf "%T" $rawDate) "string") (gt (len (findRE `^[0-9]{4}-[0-9]{2}-[0-9]{2}$` (strings.TrimSpace $rawDate))) 0) -}}
+					{{- with (try (time.AsTime (strings.TrimSpace $rawDate))).Value -}}
+						{{- $featuredDate = .Format "2006-01-02" -}}
+					{{- end -}}
+				{{- end -}}
+			{{- end -}}
+			{{- if not $featuredDate -}}
+				{{- partial "fail.html" (dict
+					"area" "content"
+					"problem" "invalid or missing featured.date"
+					"location" .File.Path
+					"expected" "a valid calendar date in YYYY-MM-DD format"
+					"got" (printf "%v" (index $rawFeatured "date"))
+					"fix" "set featured.date in content/_index.md to YYYY-MM-DD"
+				)
+				-}}
+			{{- end -}}
+			{{- $featuredModel := "" -}}
+			{{- if and (isset $rawFeatured "model") (eq (printf "%T" (index $rawFeatured "model")) "string") -}}
+				{{- $featuredModel = strings.TrimSpace (index $rawFeatured "model") -}}
+			{{- end -}}
+			{{- if not $featuredModel -}}
+				{{- partial "fail.html" (dict
+					"area" "content"
+					"problem" "invalid or missing featured.model"
+					"location" .File.Path
+					"expected" "a non-empty model version string"
+					"got" (printf "%v" (index $rawFeatured "model"))
+					"fix" "set featured.model in content/_index.md to the exact reviewing model version"
+				)
+				-}}
+			{{- end -}}
+			{{- $featuredNote := "" -}}
+			{{- if and (isset $rawFeatured "note") (eq (printf "%T" (index $rawFeatured "note")) "string") -}}
+				{{- $featuredNote = strings.TrimSpace (index $rawFeatured "note") -}}
+			{{- end -}}
+			{{- if not $featuredNote -}}
+				{{- partial "fail.html" (dict
+					"area" "content"
+					"problem" "invalid or missing featured.note"
+					"location" .File.Path
+					"expected" "a non-empty theme description string"
+					"got" (printf "%v" (index $rawFeatured "note"))
+					"fix" "set featured.note in content/_index.md summarizing the current curation theme"
+				)
+				-}}
+			{{- end -}}
+			{{- if and $featuredDate $featuredModel $featuredNote -}}
+				{{- $featuredMeta = dict "date" $featuredDate "model" $featuredModel "note" $featuredNote -}}
+			{{- end -}}
+		{{- end -}}
+	{{- end -}}
+{{- else if gt (len $featuredPosts) 0 -}}
+	{{- partial "fail.html" (dict
+		"area" "content"
+		"problem" "missing featured metadata for featured section"
+		"location" .File.Path
+		"expected" "a featured mapping with date, model, and note"
+		"got" "<missing>"
+		"fix" "add featured (date, model, note) to content/_index.md"
+	)
+	-}}
+{{- end -}}
 {{/* .Lastmod falls back to .Date for feed activity ordering, so only later timestamps are actual updates. */ -}}
 {{- $modifiedPosts := slice -}}
 {{- range $posts -}}
@@ -9,10 +125,12 @@
 		{{- $modifiedPosts = $modifiedPosts | append . -}}
 	{{- end -}}
 {{- end -}}
-{{- $recentlyUpdatedPosts := first 3 (sort (complement $latestPosts $modifiedPosts) "Lastmod" "desc") -}}
-{{- $remainingGroups := (complement (union $latestPosts $recentlyUpdatedPosts) $posts).GroupByDate "2006" -}}
+{{- $recentlyUpdatedPosts := first 3 (sort (complement (union $latestPosts $featuredPosts) $modifiedPosts) "Lastmod" "desc") -}}
+{{- $remainingGroups := (complement (union (union $latestPosts $featuredPosts) $recentlyUpdatedPosts) $posts).GroupByDate "2006" -}}
 {{- return (dict
 	"latestPosts" $latestPosts
+	"featuredPosts" $featuredPosts
+	"featuredMeta" $featuredMeta
 	"recentlyUpdatedPosts" $recentlyUpdatedPosts
 	"remainingGroups" $remainingGroups
 )

@@ -35,6 +35,30 @@
 		-}}
 	{{- end -}}
 {{- end -}}
+{{- if isset .Params "featured" -}}
+	{{- $featured := index .Params "featured" -}}
+	{{- if ne (printf "%T" $featured) "bool" -}}
+		{{- partial "fail.html" (dict
+			"area" "content"
+			"problem" "invalid featured front matter type"
+			"location" .File.Path
+			"expected" "a boolean value"
+			"got" (printf "%T value %q" $featured (printf "%v" $featured))
+			"fix" "set featured to true or false without quotes"
+		)
+		-}}
+	{{- else if and $featured (partial "posts/repost.html" .) -}}
+		{{- partial "fail.html" (dict
+			"area" "content"
+			"problem" "reposted article cannot be featured"
+			"location" .File.Path
+			"expected" "an original article without the repost tag"
+			"got" "featured = true with tag \"repost\""
+			"fix" "remove featured from this reposted article and choose an original post"
+		)
+		-}}
+	{{- end -}}
+{{- end -}}
 {{- if lt .Lastmod.Unix .Date.Unix -}}
 	{{- partial "fail.html" (dict
 		"area" "content"

@@ -22,7 +22,7 @@ This is a static, text-first personal blog. HTML pages are canonical for humans;
 
 ## Main Pages
 
-- [x7aNote](https://xeonzilla.top/): Home page, latest posts, recently updated posts, and the article index. Markdown alternate: `https://xeonzilla.top/index.md`.
+- [x7aNote](https://xeonzilla.top/): Home page, latest posts, featured picks, recently updated posts, and the article index. Markdown alternate: `https://xeonzilla.top/index.md`.
 - [关于](https://xeonzilla.top/about/): About page and site/contact notes. Markdown alternate: `https://xeonzilla.top/about.md`.
 - [标签](https://xeonzilla.top/tags/): Tag index for browsing public articles by topic.
 
