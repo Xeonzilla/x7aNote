@@ -6,7 +6,9 @@
 {{/* gotmplfmt-ignore-start */ -}}
 ---
 title: {{ $page.Title | jsonify }}
+{{ if not (partial "posts/repost.html" $page) -}}
 author: {{ site.Params.author | jsonify }}
+{{ end -}}
 date: {{ $date }}
 {{ if ne $lastmod $date -}}
 lastmod: {{ $lastmod }}

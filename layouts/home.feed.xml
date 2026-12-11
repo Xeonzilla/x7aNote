@@ -1,8 +1,19 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\"?>" | safeHTML }}
-{{- $pages := (site.GetPage "/posts").RegularPages.ByLastmod.Reverse }}
-{{- $feedPages := first 20 $pages }}
-{{- $updated := (index $feedPages 0).Lastmod }}
-{{- /* Pages are activity-sorted, so feed updated tracks the newest emitted activity. */ -}}
+{{- $feedPages := slice }}
+{{- range (site.GetPage "/posts").RegularPages.ByLastmod.Reverse }}
+	{{- if partial "posts/repost.html" . }}
+		{{- continue }}
+	{{- end }}
+	{{- $feedPages = $feedPages | append . }}
+	{{- if eq (len $feedPages) 20 }}
+		{{- break }}
+	{{- end }}
+{{- end }}
+{{- /* Use the newest emitted activity, or the home page's lastmod for an empty feed. */ -}}
+{{- $updated := .Lastmod }}
+{{- range first 1 $feedPages }}
+	{{- $updated = .Lastmod }}
+{{- end -}}
 <feed xmlns="http://www.w3.org/2005/Atom">
 	<id>{{ .Permalink }}</id>
 	<title>{{ site.Title | transform.XMLEscape | safeHTML }}</title>
