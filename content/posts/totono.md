@@ -3,6 +3,7 @@ title: "你和她和她的恋爱。"
 date: 2025-11-21
 lastmod: 2025-11-25
 cover: true
+featured: true
 tags:
   - "galgame"
 ---

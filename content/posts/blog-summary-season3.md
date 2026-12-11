@@ -2,6 +2,7 @@
 title: "建站小结3.0"
 date: 2026-06-25
 lastmod: 2026-07-20
+featured: true
 tags:
   - "hugo"
   - "cloud-services"

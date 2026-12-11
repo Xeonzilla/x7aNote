@@ -3,6 +3,7 @@ title: "声之形"
 date: 2023-12-13
 lastmod: 2024-06-22
 cover: true
+featured: true
 tags:
   - "am-2010s"
 ---
