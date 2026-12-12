@@ -1,0 +1,85 @@
+{{- if not (isset .Params "featured") -}}
+	{{- return (dict) -}}
+{{- end -}}
+{{- $rawFeatured := index .Params "featured" -}}
+{{- if not (reflect.IsMap $rawFeatured) -}}
+	{{- partial "fail.html" (dict
+		"area" "content"
+		"problem" "invalid featured front matter type"
+		"location" .File.Path
+		"expected" "a mapping with date, model, note, and posts"
+		"got" (printf "%T value %q" $rawFeatured (printf "%v" $rawFeatured))
+		"fix" "set featured in content/_index.md to a mapping with date, model, note, and posts"
+	)
+	-}}
+	{{- return (dict) -}}
+{{- end -}}
+{{- $slugs := index $rawFeatured "posts" -}}
+{{- if not (and (reflect.IsSlice $slugs) (eq (len $slugs) 3)) -}}
+	{{- partial "fail.html" (dict
+		"area" "content"
+		"problem" "invalid or missing featured.posts"
+		"location" .File.Path
+		"expected" "a list of 3 post slugs"
+		"got" (printf "%v" $slugs)
+		"fix" "list 3 post slugs in featured.posts or remove the entire featured mapping"
+	)
+	-}}
+	{{- return (dict) -}}
+{{- end -}}
+{{- $featuredDate := "" -}}
+{{- if isset $rawFeatured "date" -}}
+	{{- $rawDate := index $rawFeatured "date" -}}
+	{{- if eq (printf "%T" $rawDate) "time.Time" -}}
+		{{- $featuredDate = $rawDate.Format "2006-01-02" -}}
+	{{- else if and (eq (printf "%T" $rawDate) "string") (gt (len (findRE `^[0-9]{4}-[0-9]{2}-[0-9]{2}$` (strings.TrimSpace $rawDate))) 0) -}}
+		{{- with (try (time.AsTime (strings.TrimSpace $rawDate))).Value -}}
+			{{- $featuredDate = .Format "2006-01-02" -}}
+		{{- end -}}
+	{{- end -}}
+{{- end -}}
+{{- if not $featuredDate -}}
+	{{- partial "fail.html" (dict
+		"area" "content"
+		"problem" "invalid or missing featured.date"
+		"location" .File.Path
+		"expected" "a valid calendar date in YYYY-MM-DD format"
+		"got" (printf "%v" (index $rawFeatured "date"))
+		"fix" "set featured.date in content/_index.md to YYYY-MM-DD"
+	)
+	-}}
+{{- end -}}
+{{- $featuredModel := "" -}}
+{{- if and (isset $rawFeatured "model") (eq (printf "%T" (index $rawFeatured "model")) "string") -}}
+	{{- $featuredModel = strings.TrimSpace (index $rawFeatured "model") -}}
+{{- end -}}
+{{- if not $featuredModel -}}
+	{{- partial "fail.html" (dict
+		"area" "content"
+		"problem" "invalid or missing featured.model"
+		"location" .File.Path
+		"expected" "a non-empty model version string"
+		"got" (printf "%v" (index $rawFeatured "model"))
+		"fix" "set featured.model in content/_index.md to the exact reviewing model version"
+	)
+	-}}
+{{- end -}}
+{{- $featuredNote := "" -}}
+{{- if and (isset $rawFeatured "note") (eq (printf "%T" (index $rawFeatured "note")) "string") -}}
+	{{- $featuredNote = strings.TrimSpace (index $rawFeatured "note") -}}
+{{- end -}}
+{{- if not $featuredNote -}}
+	{{- partial "fail.html" (dict
+		"area" "content"
+		"problem" "invalid or missing featured.note"
+		"location" .File.Path
+		"expected" "a non-empty theme description string"
+		"got" (printf "%v" (index $rawFeatured "note"))
+		"fix" "set featured.note in content/_index.md summarizing the current curation theme"
+	)
+	-}}
+{{- end -}}
+{{- if and $featuredDate $featuredModel $featuredNote -}}
+	{{- return (dict "date" $featuredDate "model" $featuredModel "note" $featuredNote "posts" $slugs) -}}
+{{- end -}}
+{{- return (dict) -}}
