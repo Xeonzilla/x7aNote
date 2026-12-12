@@ -85,9 +85,9 @@
 				)
 				-}}
 			{{- end -}}
-			{{- with index .Params "replyto" -}}
+			{{- if isset .Params "replyto" -}}
 				{{- /* replyto is int or string depending on YAML quoting and leading zeros; %02v is the only form that pads both. */ -}}
-				{{- $replyKey := printf "%02v" . -}}
+				{{- $replyKey := printf "%02v" .Params.replyto -}}
 				{{- if not (index $seenNumbers $replyKey) -}}
 					{{- $expectedTarget := cond
 						(gt (len $seenNumbers) 0)
@@ -99,8 +99,8 @@
 						"problem" "missing reply target"
 						"location" $commentPath
 						"expected" $expectedTarget
-						"got" (printf "replyto = %v" .)
-						"fix" "add the missing earlier comment or change replyto"
+						"got" (printf "replyto = %v" .Params.replyto)
+						"fix" "set replyto to an earlier comment number or omit it for a standalone comment"
 					)
 					-}}
 				{{- end -}}
