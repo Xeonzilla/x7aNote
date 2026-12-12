@@ -2,26 +2,24 @@
 {{- $commentsByPost := dict -}}
 {{- with site.GetPage "comments" -}}
 	{{- range .RegularPagesRecursive -}}
-		{{- $commentPath := .File.Path -}}
-		{{- $commentDirPost := strings.TrimSuffix "/" (strings.TrimPrefix "comments/" (replace .File.Dir "\\" "/")) -}}
-		{{- if not (site.GetPage (printf "posts/%s" $commentDirPost)) -}}
+		{{- $postSlug := strings.TrimSuffix "/" (strings.TrimPrefix "comments/" (replace .File.Dir "\\" "/")) -}}
+		{{- $post := site.GetPage (printf "/posts/%s" $postSlug) -}}
+		{{- if not (and $post $post.IsPage (eq $post.File.ContentBaseName $postSlug)) -}}
 			{{- partial "fail.html" (dict
 				"area" "comment"
-				"problem" "post target does not exist"
-				"location" $commentPath
-				"expected" (printf "content/posts/%s.md" $commentDirPost)
-				"got" "<not found>"
-				"fix" "rename the comment directory or create the target post"
+				"problem" "no matching post for comment"
+				"location" .File.Path
+				"expected" "the exact slug of an existing content/posts/<post-slug>.md"
+				"got" (printf "post slug %q" $postSlug)
+				"fix" "move the comment to content/comments/<post-slug>/<nn>.md or create the missing post"
 			)
 			-}}
+			{{- continue -}}
 		{{- end -}}
-		{{- $comments := slice -}}
-		{{- with index $commentsByPost $commentDirPost -}}
-			{{- $comments = . -}}
-		{{- end -}}
-		{{- $commentsByPost = merge $commentsByPost (dict $commentDirPost ($comments | append .)) -}}
+		{{- $comments := default (slice) (index $commentsByPost $postSlug) -}}
+		{{- $commentsByPost = merge $commentsByPost (dict $postSlug ($comments | append .)) -}}
 	{{- end -}}
-	{{- range $commentDirPost, $comments := $commentsByPost -}}
+	{{- range $postSlug, $comments := $commentsByPost -}}
 		{{- $comments = sort $comments "File.BaseFileName" -}}
 		{{- $seenNumbers := dict -}}
 		{{- range $comments -}}
@@ -123,7 +121,7 @@
 			{{- end -}}
 			{{- $seenNumbers = merge $seenNumbers (dict $numberText true) -}}
 		{{- end -}}
-		{{- $commentsByPost = merge $commentsByPost (dict $commentDirPost $comments) -}}
+		{{- $commentsByPost = merge $commentsByPost (dict $postSlug $comments) -}}
 	{{- end -}}
 {{- end -}}
 {{- return $commentsByPost -}}
