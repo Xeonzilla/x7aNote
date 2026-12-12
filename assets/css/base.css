@@ -66,6 +66,12 @@ body {
   text-wrap: pretty;
 }
 
+/* Kasumi Toyama (#FF5522, 36deg) tuned to Flexoki paper (ink Lc 87.5, strong accent Lc 78.5). */
+::selection {
+  color: var(--color-ink);
+  background-color: oklch(91.8% 0.054 36);
+}
+
 /* Keep in flow so the focused link never overlaps page content. */
 .skip-link {
   display: block;
@@ -240,6 +246,12 @@ a,
 
   &:focus-visible {
     text-decoration-color: currentColor;
+  }
+
+  /* Keep selected links distinct from body text while clearing APCA Lc 75. */
+  &::selection,
+  & ::selection {
+    color: var(--color-accent-strong);
   }
 
   @media (prefers-reduced-motion: no-preference) {
