@@ -1,0 +1,12 @@
+{{- $date := .Date.Format "2006-01-02" -}}
+{{- $lastmod := .Lastmod.Format "2006-01-02" -}}
+{{- if eq $date $lastmod -}}
+	{{- $lastmod = "" -}}
+{{- end -}}
+{{- return (dict
+	"date" $date
+	"lastmod" $lastmod
+	"canonical" .Permalink
+	"tags" (.GetTerms "tags")
+)
+-}}
