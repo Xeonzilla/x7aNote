@@ -64,8 +64,7 @@ mediaTypes = ["^image/avif$", "^application/octet-stream$"]
 methods = ["(?i)^(GET|HEAD)$"]
 urls = [
   "^https://blog-static\\.xeonzilla\\.top/img/",
-  "^https://raw\\.githubusercontent\\.com/adobe-fonts/source-han-serif/release/SubsetOTF/CN/SourceHanSerifCN-Regular\\.otf$",
-  "^https://raw\\.githubusercontent\\.com/adobe-fonts/source-han-serif/release/SubsetOTF/CN/SourceHanSerifCN-Medium\\.otf$",
+  "^https://raw\\.githubusercontent\\.com/adobe-fonts/source-han-serif/2\\.003R/SubsetOTF/CN/SourceHanSerifCN-(Regular|Medium)\\.otf$",
 ]
 
 # Keep the asset and image caches in the shared cache dir so hosting platforms can persist them across builds.
@@ -100,5 +99,5 @@ name = "CC BY-NC-SA 4.0"
 url = "https://creativecommons.org/licenses/by-nc-sa/4.0/"
 
 [params.open_graph]
-regular_font_url = "https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/SubsetOTF/CN/SourceHanSerifCN-Regular.otf"
-medium_font_url = "https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/SubsetOTF/CN/SourceHanSerifCN-Medium.otf"
+regular_font_url = "https://raw.githubusercontent.com/adobe-fonts/source-han-serif/2.003R/SubsetOTF/CN/SourceHanSerifCN-Regular.otf"
+medium_font_url = "https://raw.githubusercontent.com/adobe-fonts/source-han-serif/2.003R/SubsetOTF/CN/SourceHanSerifCN-Medium.otf"

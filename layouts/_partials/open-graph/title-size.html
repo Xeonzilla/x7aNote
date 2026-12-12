@@ -1,0 +1,20 @@
+{{- $widthMilliEm := 0 -}}
+{{- range split .title "" -}}
+	{{- $widthMilliEm = add $widthMilliEm (default 1000 (index hugo.Data.open_graph.title_widths .)) -}}
+{{- end -}}
+{{- $maxWidth := 1050 -}}
+{{- $minSize := 42 -}}
+{{- $fontSize := div (mul $maxWidth 1000) (int $widthMilliEm) -}}
+{{- if lt $fontSize $minSize -}}
+	{{- partial "fail.html" (dict
+		"area" "open graph"
+		"problem" "article title is too wide for one line"
+		"location" .path
+		"expected" (printf "a title that fits within %dpx at %dpx or larger" $maxWidth $minSize)
+		"got" (printf "%q would require a font size of %dpx or smaller" .title $fontSize)
+		"fix" "shorten the article title or recalibrate the single-line Open Graph layout"
+	)
+	-}}
+	{{- return 0 -}}
+{{- end -}}
+{{- return (int (math.Min 68 $fontSize)) -}}

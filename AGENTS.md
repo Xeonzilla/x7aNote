@@ -39,6 +39,7 @@
 - Keep `image/avif` and `application/octet-stream` trusted in `security.http.mediaTypes`; they are required for controlled AVIF images and remote Open Graph fonts.
 - Empty alt text is allowed for post cover images; informative article images need meaningful alt text.
 - Open Graph images are generated PNGs. Keep article titles complete and on one line; do not shrink below the current minimum font size without recalibrating boundary images.
+- When changing Open Graph fonts, update the pinned URLs and `security.http.urls` together. Regenerate `data/open_graph/title_widths.json` from the Medium font's `hmtx` advance widths for U+0020 through U+007E in thousandths of an em. Check the 25-character CJK boundary and mixed-case Latin titles against the rendered PNGs.
 - Update `static/llms.txt` when changing the site title, author, base URL, Feed or sitemap paths, or Markdown URL policy.
 
 ## Implementation
