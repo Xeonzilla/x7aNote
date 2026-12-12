@@ -1,5 +1,6 @@
 {{- /* Build and validate the site-wide comment index once for cached lookup during rendering. */ -}}
 {{- $commentsByPost := dict -}}
+{{- $threads := dict -}}
 {{- with site.GetPage "comments" -}}
 	{{- range .RegularPagesRecursive -}}
 		{{- $postSlug := strings.TrimSuffix "/" (strings.TrimPrefix "comments/" (replace .File.Dir "\\" "/")) -}}
@@ -21,64 +22,28 @@
 	{{- end -}}
 	{{- range $postSlug, $comments := $commentsByPost -}}
 		{{- $comments = sort $comments "File.BaseFileName" -}}
-		{{- $seenNumbers := dict -}}
-		{{- range $comments -}}
+		{{- $earlier := dict -}}
+		{{- $replyTargets := dict -}}
+		{{- range $position, $comment := $comments -}}
+			{{- partial "comments/validate.html" . -}}
 			{{- $numberText := .File.BaseFileName -}}
-			{{- $commentPath := .File.Path -}}
-			{{- $commentAuthor := index .Params "author" -}}
-			{{- if $commentAuthor -}}
-				{{- $commentAuthor = strings.TrimSpace $commentAuthor -}}
-			{{- end -}}
-			{{- if not $commentAuthor -}}
-				{{- partial "fail.html" (dict
-					"area" "comment"
-					"problem" "missing required front matter"
-					"location" $commentPath
-					"expected" "author"
-					"got" "<missing, empty, or whitespace-only>"
-					"fix" "add a non-empty author to the comment front matter"
-				)
-				-}}
-			{{- end -}}
-			{{- if .Date.IsZero -}}
-				{{- partial "fail.html" (dict
-					"area" "comment"
-					"problem" "missing required front matter"
-					"location" $commentPath
-					"expected" "date"
-					"got" "<missing or empty>"
-					"fix" "add date to the comment front matter"
-				)
-				-}}
-			{{- end -}}
-			{{- if not (strings.TrimSpace .RawContent) -}}
-				{{- partial "fail.html" (dict
-					"area" "comment"
-					"problem" "empty comment body"
-					"location" $commentPath
-					"expected" "non-empty Markdown content"
-					"got" "<empty>"
-					"fix" "add comment content or remove the comment file"
-				)
-				-}}
-			{{- end -}}
 			{{- if ne (len (findRE `^\d{2}$` $numberText)) 1 -}}
 				{{- partial "fail.html" (dict
 					"area" "comment"
 					"problem" "invalid file name"
-					"location" $commentPath
+					"location" .File.Path
 					"expected" "a two-digit file name like 01.md"
 					"got" (printf "%q" (printf "%s.md" $numberText))
 					"fix" "rename the comment file"
 				)
 				-}}
 			{{- end -}}
-			{{- $expectedNumber := printf "%02v" (add (len $seenNumbers) 1) -}}
+			{{- $expectedNumber := printf "%02v" (add $position 1) -}}
 			{{- if ne $numberText $expectedNumber -}}
 				{{- partial "fail.html" (dict
 					"area" "comment"
 					"problem" "non-continuous comment numbering"
-					"location" $commentPath
+					"location" .File.Path
 					"expected" (printf "%s.md" $expectedNumber)
 					"got" (printf "%s.md" $numberText)
 					"fix" "rename the comment files so numbering is continuous"
@@ -87,41 +52,28 @@
 			{{- end -}}
 			{{- if isset .Params "replyto" -}}
 				{{- /* replyto is int or string depending on YAML quoting and leading zeros; %02v is the only form that pads both. */ -}}
-				{{- $replyKey := printf "%02v" .Params.replyto -}}
-				{{- if not (index $seenNumbers $replyKey) -}}
+				{{- with index $earlier (printf "%02v" .Params.replyto) -}}
+					{{- $replyTargets = merge $replyTargets (dict $numberText .) -}}
+				{{- else -}}
 					{{- $expectedTarget := cond
-						(gt (len $seenNumbers) 0)
-						(printf "an earlier comment numbered %02v to %02v" 1 (len $seenNumbers))
+						(gt $position 0)
+						(printf "an earlier comment numbered 01 to %02v" $position)
 						"an earlier comment, but this is the first"
 					-}}
 					{{- partial "fail.html" (dict
 						"area" "comment"
 						"problem" "missing reply target"
-						"location" $commentPath
+						"location" $comment.File.Path
 						"expected" $expectedTarget
-						"got" (printf "replyto = %v" .Params.replyto)
+						"got" (printf "replyto = %v" $comment.Params.replyto)
 						"fix" "set replyto to an earlier comment number or omit it for a standalone comment"
 					)
 					-}}
 				{{- end -}}
 			{{- end -}}
-			{{- with index .Params "site" -}}
-				{{- $siteURL := (try (urls.Parse .)).Value -}}
-				{{- if or (not $siteURL) (not (in (slice "http" "https") (lower $siteURL.Scheme))) (not $siteURL.Host) -}}
-					{{- partial "fail.html" (dict
-						"area" "comment"
-						"problem" "invalid site URL"
-						"location" $commentPath
-						"expected" "an absolute http or https URL"
-						"got" (printf "%q" .)
-						"fix" "fix or remove site in the comment front matter"
-					)
-					-}}
-				{{- end -}}
-			{{- end -}}
-			{{- $seenNumbers = merge $seenNumbers (dict $numberText true) -}}
+			{{- $earlier = merge $earlier (dict $numberText .) -}}
 		{{- end -}}
-		{{- $commentsByPost = merge $commentsByPost (dict $postSlug $comments) -}}
+		{{- $threads = merge $threads (dict $postSlug (dict "comments" $comments "replyTargets" $replyTargets)) -}}
 	{{- end -}}
 {{- end -}}
-{{- return $commentsByPost -}}
+{{- return $threads -}}

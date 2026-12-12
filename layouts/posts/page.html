@@ -52,8 +52,11 @@
 	<div itemprop="articleBody">
 		{{ .Content }}
 	</div>
-	{{ partial "comments/list.html" . }}
-	{{ partial "message-form.html" . }}
+	{{ $thread := index (partialCached "comments/index.html" site "comments-index") .File.ContentBaseName }}
+	{{ with $thread }}
+		{{ partial "comments/list.html" . }}
+	{{ end }}
+	{{ partial "message-form.html" (dict "page" . "comments" $thread.comments) }}
 </article>
 <footer class="page-nav">
 	<nav aria-label="页脚">

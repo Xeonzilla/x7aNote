@@ -1,11 +1,10 @@
-{{- $postSlug := .File.ContentBaseName -}}
+{{- $postSlug := .page.File.ContentBaseName -}}
 {{- /* Message submission stays static-first: mailto plus a no-JS hosted form. */ -}}
 {{- $messageEmail := site.Params.message_email -}}
-{{- $formSuccessURL := ref . "/message-sent" -}}
-{{- $subject := printf "关于《%s》的留言" .Title -}}
+{{- $formSuccessURL := ref .page "/message-sent" -}}
+{{- $subject := printf "关于《%s》的留言" .page.Title -}}
 {{- /* Replying needs an existing comment, so the reply line and field appear only on posts that have comments. */ -}}
-{{- $comments := default (slice) (index (partialCached "comments/index.html" site "comments-index") $postSlug) -}}
-{{- $body := printf "文章标题：%s\n文章标识：%s\n\n留言方式（公开/私密）：\n昵称：\n邮箱（选填，用于回复私密留言）：\n站点（选填，公开留言时展示）：\n%s\n留言内容：\n" .Title $postSlug (cond (gt (len $comments) 0) "回复编号（选填，用于回应上方评论）：\n" "") -}}
+{{- $body := printf "文章标题：%s\n文章标识：%s\n\n留言方式（公开/私密）：\n昵称：\n邮箱（选填，用于回复私密留言）：\n站点（选填，公开留言时展示）：\n%s\n留言内容：\n" .page.Title $postSlug (cond .comments "回复编号（选填，用于回应上方评论）：\n" "") -}}
 {{- /* querify encodes spaces as "+", but mailto URIs (RFC 6068) treat "+" literally; real plus signs are already "%2B", so only spaces need rewriting. */ -}}
 {{- $mailtoQuery := replace (querify "subject" $subject "body" $body) "+" "%20" -}}
 {{- $mailtoHref := printf "mailto:%s?%s" $messageEmail $mailtoQuery -}}
@@ -16,7 +15,7 @@
 		<input type="hidden" name="apiKey" value="{{ site.Params.message_form.api_key }}">
 		<input type="hidden" name="redirectTo" value="{{ $formSuccessURL }}">
 		<input type="hidden" name="subject" value="{{ $subject }}">
-		<input type="hidden" name="post_title" value="{{ .Title }}">
+		<input type="hidden" name="post_title" value="{{ .page.Title }}">
 		<input type="hidden" name="post_slug" value="{{ $postSlug }}">
 		<input class="message-form-honeypot" name="message_honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 		<div class="message-form-grid">
@@ -42,11 +41,11 @@
 				<input class="message-form-control" id="message-email-{{ $postSlug }}" name="email" type="email" autocomplete="email" maxlength="254">
 			</div>
 			{{- /* Without a reply field beside it, the site field takes the full row instead of leaving half of it empty. */}}
-			<div{{ if not $comments }} class="message-form-wide"{{ end }}>
+			<div{{ if not .comments }} class="message-form-wide"{{ end }}>
 				<label class="message-form-label" for="message-site-{{ $postSlug }}">站点（选填，公开留言时展示）</label>
 				<input class="message-form-control" id="message-site-{{ $postSlug }}" name="site" type="url" autocomplete="url" maxlength="2048" placeholder="https://example.com/">
 			</div>
-			{{- with $comments }}
+			{{- with .comments }}
 				<div>
 					<label class="message-form-label" for="message-replyto-{{ $postSlug }}">回复评论</label>
 					<select class="message-form-control" id="message-replyto-{{ $postSlug }}" name="replyto" autocomplete="off">
