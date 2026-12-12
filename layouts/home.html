@@ -1,13 +1,12 @@
 {{ define "main" }}
-{{ $posts := (site.GetPage "/posts").RegularPages.ByDate.Reverse }}
 {{ $collections := partial "home/collections.html" . }}
 {{/* vercel-build.sh sets this variable, prints the published report in the deploy log, and deletes the file. */}}
 {{ if eq (os.Getenv "HUGO_ARTICLE_WORD_COUNT") "1" }}
 	{{ $wordCount := 0 }}
-	{{ range $posts }}
+	{{ range $collections.posts }}
 		{{ $wordCount = add $wordCount .WordCount }}
 	{{ end }}
-	{{ (resources.FromString "article-word-count.txt" (printf "Article word count: %d words across %d articles.\n" $wordCount (len $posts))).Publish }}
+	{{ (resources.FromString "article-word-count.txt" (printf "Article word count: %d words across %d articles.\n" $wordCount (len $collections.posts))).Publish }}
 {{ end }}
 <div class="article-grid index-grid">
 	<div class="index-welcome">

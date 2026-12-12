@@ -135,6 +135,7 @@
 {{- $recentlyUpdatedPosts := first 3 (sort (complement (union $latestPosts $featuredPosts) $modifiedPosts) "Lastmod" "desc") -}}
 {{- $remainingGroups := (complement (union (union $latestPosts $featuredPosts) $recentlyUpdatedPosts) $posts).GroupByDate "2006" -}}
 {{- return (dict
+	"posts" $posts
 	"latestPosts" $latestPosts
 	"featuredPosts" $featuredPosts
 	"featuredMeta" $featuredMeta
