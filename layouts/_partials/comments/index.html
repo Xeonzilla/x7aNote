@@ -106,8 +106,8 @@
 				{{- end -}}
 			{{- end -}}
 			{{- with index .Params "site" -}}
-				{{- $siteURL := urls.Parse . -}}
-				{{- if or (not (in (slice "http" "https") (lower $siteURL.Scheme))) (not $siteURL.Host) -}}
+				{{- $siteURL := (try (urls.Parse .)).Value -}}
+				{{- if or (not $siteURL) (not (in (slice "http" "https") (lower $siteURL.Scheme))) (not $siteURL.Host) -}}
 					{{- partial "fail.html" (dict
 						"area" "comment"
 						"problem" "invalid site URL"
