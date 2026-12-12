@@ -1,0 +1,10 @@
+{{- $files := slice -}}
+{{- range os.ReadDir (path.Join "static" .) -}}
+	{{- $path := path.Join $ .Name -}}
+	{{- if .IsDir -}}
+		{{- $files = $files | append (partial "render-link/static-files.html" $path) -}}
+	{{- else -}}
+		{{- $files = $files | append $path -}}
+	{{- end -}}
+{{- end -}}
+{{- return $files -}}

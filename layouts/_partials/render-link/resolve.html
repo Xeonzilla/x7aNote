@@ -58,23 +58,15 @@
 	{{- return $link -}}
 {{- end -}}
 
-{{- $routes := partialCached "render-link/routes.html" site "render-link-routes" -}}
-{{- $staticPath := strings.TrimPrefix "/" $url.Path -}}
-{{- $hasTraversal := gt (len (findRE `(?:^|/)\.{1,2}(?:/|$)` $staticPath 1)) 0 -}}
-{{- $isStaticFile := false -}}
-{{- if and $staticPath (not $hasTraversal) -}}
-	{{- with os.Stat (path.Join "static" $staticPath) -}}
-		{{- $isStaticFile = not .IsDir -}}
-	{{- end -}}
-{{- end -}}
-{{- if and (not (index $routes $url.Path)) (not $isStaticFile) -}}
+{{- $target := index (split $destination "#") 0 -}}
+{{- if not (index (partialCached "render-link/routes.html" site "render-link-routes") $target) -}}
 	{{- partial "fail.html" (dict
 		"area" "link"
-		"problem" "internal target does not exist"
+		"problem" "unknown or non-canonical internal URL"
 		"location" .Page.File.Path
-		"expected" "a current public page output or static file at the root-relative path"
+		"expected" "an exact public path with an optional fragment and no query string"
 		"got" (printf "%q" $destination)
-		"fix" "fix the link, restore the target, or use its current canonical URL"
+		"fix" "use the published path, keeping the trailing slash for HTML pages or the extension for files"
 	)
 	-}}
 {{- end -}}
