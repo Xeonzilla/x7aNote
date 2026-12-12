@@ -1,5 +1,5 @@
-{{- /* Build-time Open Graph images are generated PNGs; config owns remote font sources. Expects mode ("article" or "default"), title, and path; article mode also takes date, and default mode draws the site description under the title. */ -}}
-{{- $title := .title | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- /* The home page supplies the shared site card; each post supplies its own card. */ -}}
+{{- $title := (cond .IsHome site.Title .Title) | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
 {{- if not $title -}}
 	{{- return false -}}
 {{- end -}}
@@ -28,13 +28,15 @@
 
 {{- $fontSize := 82 -}}
 {{- $titleY := div $baseImage.Height 2 -}}
-{{- if eq .mode "article" -}}
-	{{- $fontSize = partial "open-graph/title-size.html" (dict "title" $title "path" .path) -}}
+{{- $name := "default" -}}
+{{- if .IsHome -}}
+	{{- $titleY = sub $titleY 42 -}}
+{{- else -}}
+	{{- $name = .File.ContentBaseName -}}
+	{{- $fontSize = partial "open-graph/title-size.html" (dict "title" $title "path" .File.Path) -}}
 	{{- if not $fontSize -}}
 		{{- return false -}}
 	{{- end -}}
-{{- else -}}
-	{{- $titleY = sub (div $baseImage.Height 2) 42 -}}
 {{- end -}}
 
 {{- $filters := slice (images.Text $title (dict
@@ -49,7 +51,7 @@
 )
 )
 -}}
-{{- if eq .mode "article" -}}
+{{- if not .IsHome -}}
 	{{- $filters = $filters | append (images.Text site.Title (dict
 		"alignx" "left"
 		"aligny" "top"
@@ -61,7 +63,7 @@
 		"y" 72
 	)
 	)
-		(images.Text .date (dict
+		(images.Text (.Date.Format "2006-01-02") (dict
 			"alignx" "right"
 			"aligny" "bottom"
 			"color" "#575653"
@@ -73,8 +75,7 @@
 		)
 		)
 	-}}
-{{- end -}}
-{{- if eq .mode "default" -}}
+{{- else -}}
 	{{- $filters = $filters | append (images.Text site.Params.description (dict
 		"alignx" "center"
 		"aligny" "center"
@@ -90,4 +91,4 @@
 {{- end -}}
 {{- $image := $baseImage | images.Filter $filters -}}
 
-{{- return (resources.Copy (printf "%s.%s.png" (strings.TrimSuffix ".png" .path) (substr ($image.Content | crypto.Hash "sha256") 0 12)) $image) -}}
+{{- return (resources.Copy (printf "open-graph/%s.%s.png" $name (substr ($image.Content | crypto.Hash "sha256") 0 12)) $image) -}}

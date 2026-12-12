@@ -1,25 +1,12 @@
 {{- /* Expects page, pageTitle, and description from head.html. Articles get their own Open Graph image; every other page shares the site default. */ -}}
 {{- $isArticle := and .page.IsPage (eq .page.Section "posts") -}}
-{{- $openGraphTitle := site.Title -}}
 {{- $openGraphImage := "" -}}
 {{- if $isArticle -}}
-	{{- $openGraphTitle = .pageTitle -}}
-	{{- $openGraphImage = partial "open-graph/image.html" (dict
-		"mode" "article"
-		"title" .pageTitle
-		"date" (.page.Date.Format "2006-01-02")
-		"path" (printf "open-graph/%s.png" .page.File.ContentBaseName)
-	)
-	-}}
+	{{- $openGraphImage = partial "open-graph/image.html" .page -}}
 {{- else -}}
-	{{- $openGraphImage = partialCached "open-graph/image.html" (dict
-		"mode" "default"
-		"title" site.Title
-		"path" "open-graph/default.png"
-	)
-		"default-open-graph-image"
-	-}}
+	{{- $openGraphImage = partialCached "open-graph/image.html" (site.GetPage "/") "default-open-graph-image" -}}
 {{- end -}}
+{{- $openGraphTitle := cond $isArticle .pageTitle site.Title -}}
 <meta property="og:type" content="{{ cond $isArticle "article" "website" }}">
 <meta property="og:url" content="{{ .page.Permalink }}">
 <meta property="og:title" content="{{ .pageTitle }}">
