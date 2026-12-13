@@ -14,7 +14,7 @@ h1:has(+ .article-meta) {
   margin-block: var(--space-xs) var(--space-flow);
   text-align: end;
 
-  & > .article-meta-tags {
+  > .article-meta-tags {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
@@ -26,7 +26,7 @@ h1:has(+ .article-meta) {
   margin-block: var(--space-flow);
   font-size: var(--font-size-reduced);
 
-  & > summary {
+  > summary {
     inline-size: fit-content;
     min-inline-size: 44px;
     min-block-size: 44px;
@@ -48,13 +48,13 @@ h1:has(+ .article-meta) {
     list-style: none;
   }
 
-  & > nav > ul {
+  > nav > ul {
     margin-block-end: var(--space-s);
     padding-inline-start: 0;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    & > summary {
+    > summary {
       transition: color 150ms;
     }
 

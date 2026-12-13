@@ -8,7 +8,7 @@
   background: transparent;
   cursor: zoom-in;
 
-  & > img {
+  > img {
     display: block;
   }
 }
@@ -35,7 +35,7 @@
   @media (prefers-reduced-motion: no-preference) {
     &:popover-open {
       &::backdrop,
-      & .image-zoom-dismiss > img {
+      .image-zoom-dismiss > img {
         animation: fade-in 150ms ease-out both;
       }
     }
@@ -68,13 +68,13 @@
   &:focus-visible {
     outline: none;
 
-    & > img {
+    > img {
       outline: 2px solid var(--color-accent-strong);
       outline-offset: 0.25em;
     }
   }
 
-  & > img {
+  > img {
     display: block;
     inline-size: auto;
     block-size: auto;
@@ -91,23 +91,23 @@ body:has(.image-zoom-popover:popover-open) {
   margin-block: var(--space-flow);
   margin-inline: auto;
 
-  & > .image-row-items {
+  > .image-row-items {
     display: flex;
     align-items: flex-start;
     gap: var(--space-s);
 
-    & > .image-row-item {
+    > .image-row-item {
       /* Proportional flex-grow from per-page generated ratio classes keeps row images equal in height. */
       flex: var(--image-row-ratio, 1) 1 0;
       min-inline-size: 0;
       margin: 0;
 
-      & > .image-zoom-trigger,
-      & > .image-zoom-trigger > img {
+      > .image-zoom-trigger,
+      > .image-zoom-trigger > img {
         inline-size: 100%;
       }
 
-      & > figcaption {
+      > figcaption {
         overflow-wrap: anywhere;
       }
     }

@@ -30,7 +30,7 @@
   padding: 0;
   border: 0;
 
-  & > legend {
+  > legend {
     padding: 0;
   }
 }
@@ -51,9 +51,7 @@
   border: var(--control-border-width) solid oklch(61.7% 0.008 88.7);
 
   @media (prefers-reduced-motion: no-preference) {
-    & {
-      transition: border-color 150ms;
-    }
+    transition: border-color 150ms;
   }
 }
 
@@ -90,7 +88,7 @@
     outline-offset: 0.25em;
   }
 
-  & > textarea {
+  > textarea {
     display: block;
     border: 0;
     resize: vertical;
@@ -98,18 +96,15 @@
     &:focus-visible {
       outline: none;
     }
-  }
-}
 
-/* Keep top-level: Hugo's CSS minifier strips spaces around "+" inside calc() within nested @supports. */
-@supports (field-sizing: content) {
-  .message-form-composer > textarea {
-    field-sizing: content;
-    /* field-sizing: content ignores rows="6"; match its 6-line border-box height (border is 0). */
-    min-block-size: calc(6lh + 2 * var(--control-padding-block));
-    /* Use svh to avoid mobile toolbar jumps, capped at 3x the initial height. */
-    max-block-size: min(60svh, calc(18lh + 2 * var(--control-padding-block)));
-    resize: none;
+    @supports (field-sizing: content) {
+      field-sizing: content;
+      /* field-sizing: content ignores rows="6"; match its 6-line border-box height (border is 0). */
+      min-block-size: calc(6lh + 2 * var(--control-padding-block));
+      /* Use svh to avoid mobile toolbar jumps, capped at 3x the initial height. */
+      max-block-size: min(60svh, calc(18lh + 2 * var(--control-padding-block)));
+      resize: none;
+    }
   }
 }
 

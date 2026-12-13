@@ -24,21 +24,21 @@
   /* Subgrid inherits the parent row gap unless the card opts out. */
   row-gap: 0;
 
-  & > .article-card-title {
+  > .article-card-title {
     margin-block: 0;
     /* Step below the 1.5rem site title to preserve heading hierarchy. */
     font-size: 1.3rem;
     line-height: var(--line-height-compact);
   }
 
-  & > .article-card-date {
+  > .article-card-date {
     /* Keeps title-to-date within half the card-to-card distance. */
     margin-block-start: var(--space-s);
     color: var(--color-muted);
     font-size: var(--font-size-small);
   }
 
-  & > .article-card-tags {
+  > .article-card-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--space-s);
@@ -52,7 +52,7 @@
 .compact-list {
   font-size: var(--font-size-small);
 
-  & > * + * {
+  > * + * {
     margin-block-start: var(--space-xs);
   }
 }
@@ -71,27 +71,27 @@
 .index-grid {
   margin-block-start: var(--page-gutter);
 
-  & > .index-welcome {
+  > .index-welcome {
     display: grid;
     align-content: center;
+
+    > .index-welcome-tagline {
+      margin-block-end: var(--space-l);
+      color: var(--color-muted);
+      line-height: var(--line-height-compact);
+      transform: scaleY(1.5);
+      transform-origin: top;
+      white-space: pre-line;
+    }
+
+    > .index-welcome-title {
+      margin: 0;
+      font-size: 1.5rem;
+      line-height: var(--line-height-compact);
+    }
   }
 
-  & > .index-welcome > .index-welcome-tagline {
-    margin-block-end: var(--space-l);
-    color: var(--color-muted);
-    line-height: var(--line-height-compact);
-    transform: scaleY(1.5);
-    transform-origin: top;
-    white-space: pre-line;
-  }
-
-  & > .index-welcome > .index-welcome-title {
-    margin: 0;
-    font-size: 1.5rem;
-    line-height: var(--line-height-compact);
-  }
-
-  & > :is(.index-section-nav, .index-site-links) {
+  > :is(.index-section-nav, .index-site-links) {
     display: grid;
     align-content: center;
     gap: var(--space-xs);
@@ -100,43 +100,43 @@
   }
 
   /* Top margin only so headings attach to their own group, including year subheadings right under h2. */
-  & > .index-section-heading {
+  > .index-section-heading {
     grid-column: 1 / -1;
     margin-block: 0;
   }
 
-  & > .index-section-desc {
+  > .index-section-desc {
     grid-column: 1 / -1;
     /* Pull the section note closer to its heading while keeping the full grid gap before cards. */
     margin-block: calc(var(--space-xs) - var(--page-gutter)) 0;
     color: var(--color-muted);
     font-size: var(--font-size-reduced);
 
-    & > p {
+    > p {
       margin-block: 0;
     }
 
-    & > p + p {
+    > p + p {
       margin-block-start: var(--space-xs);
     }
   }
 
-  & > h2.index-section-heading {
+  > h2.index-section-heading {
     margin-block-start: calc(1.5 * var(--page-gutter));
   }
 
-  & > h3.index-section-heading:not(h2 + h3) {
+  > h3.index-section-heading:not(h2 + h3) {
     margin-block-start: var(--page-gutter);
   }
 
   @media (width >= 36em) {
-    & > :is(.index-section-nav, .index-site-links) {
+    > :is(.index-section-nav, .index-site-links) {
       grid-column: 2;
     }
   }
 
   @media (width >= 72em) {
-    & > .index-site-links {
+    > .index-site-links {
       grid-column: 3;
     }
   }
