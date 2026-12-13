@@ -30,6 +30,6 @@
 	{{- end }}
 {{- end }}
 {{- if $resources }}
-	{{- $style := $resources | resources.Concat "css/bundle.css" | minify | fingerprint }}
+	{{- $style := $resources | resources.Concat "css/bundle.min.css" | css.Build (dict "minify" true) | fingerprint }}
 	<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}" crossorigin>
 {{- end }}
