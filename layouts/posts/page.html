@@ -3,60 +3,53 @@
 {{ end }}
 
 {{ define "main" }}
-{{ $metadata := partial "page-metadata.html" . }}
 {{ $homeURL := printf "%s#%s" ("/" | relURL) (partial "home/post-anchor.html" .) }}
-<nav class="page-nav" id="top" aria-label="页首">
-	<a href="{{ $homeURL }}">返回首页</a>
-</nav>
-<article itemscope itemtype="https://schema.org/BlogPosting">
-	<meta itemprop="mainEntityOfPage" content="{{ $metadata.canonical }}">
-	{{- if not (partial "posts/repost.html" .) }}
-		<span itemprop="author" itemscope itemtype="https://schema.org/Person">
-			<meta itemprop="name" content="{{ site.Params.author }}">
-			<meta itemprop="url" content="{{ "about/" | absURL }}">
-			{{ range site.Params.author_same_as }}
-				<meta itemprop="sameAs" content="{{ . }}">
-			{{ end }}
-		</span>
-	{{- end }}
-	<h1 itemprop="headline">{{ .Title }}</h1>
-	<div class="article-meta">
-		<div>
-			<time datetime="{{ $metadata.date }}" itemprop="datePublished">{{ $metadata.date }}</time>发布
-		</div>
-		{{ with $metadata.lastmod }}
-			<div>
-				<time datetime="{{ . }}" itemprop="dateModified">{{ . }}</time>更新
-			</div>
-		{{ else }}
-			<meta itemprop="dateModified" content="{{ $metadata.date }}">
-		{{ end }}
-		{{ with $metadata.tags }}
-			<div class="article-meta-tags">
-				{{ range . }}
-					<meta itemprop="keywords" content="{{ .Title }}">
-					<a href="{{ .RelPermalink }}">#{{ .Title }}</a>
+{{ with partial "document-nav.html" (dict "page" . "homeURL" $homeURL) }}
+	{{ $metadata := partial "page-metadata.html" . }}
+	<article itemscope itemtype="https://schema.org/BlogPosting">
+		<meta itemprop="mainEntityOfPage" content="{{ $metadata.canonical }}">
+		{{- if not (partial "posts/repost.html" .) }}
+			<span itemprop="author" itemscope itemtype="https://schema.org/Person">
+				<meta itemprop="name" content="{{ site.Params.author }}">
+				<meta itemprop="url" content="{{ "about/" | absURL }}">
+				{{ range site.Params.author_same_as }}
+					<meta itemprop="sameAs" content="{{ . }}">
 				{{ end }}
+			</span>
+		{{- end }}
+		<h1 itemprop="headline">{{ .Title }}</h1>
+		<div class="article-meta">
+			<div>
+				<time datetime="{{ $metadata.date }}" itemprop="datePublished">{{ $metadata.date }}</time>发布
 			</div>
+			{{ with $metadata.lastmod }}
+				<div>
+					<time datetime="{{ . }}" itemprop="dateModified">{{ . }}</time>更新
+				</div>
+			{{ else }}
+				<meta itemprop="dateModified" content="{{ $metadata.date }}">
+			{{ end }}
+			{{ with $metadata.tags }}
+				<div class="article-meta-tags">
+					{{ range . }}
+						<meta itemprop="keywords" content="{{ .Title }}">
+						<a href="{{ .RelPermalink }}">#{{ .Title }}</a>
+					{{ end }}
+				</div>
+			{{ end }}
+		</div>
+		{{ with partial "cover/context.html" . }}
+			{{ partial "render-image/html.html" (dict "hook" . "role" "cover") }}
 		{{ end }}
-	</div>
-	{{ with partial "cover/context.html" . }}
-		{{ partial "render-image/html.html" (dict "hook" . "role" "cover") }}
-	{{ end }}
-	{{ partial "table-of-contents.html" . }}
-	<div itemprop="articleBody">
-		{{ .Content }}
-	</div>
-	{{ $thread := index (partialCached "comments/index.html" site "comments-index") .File.ContentBaseName }}
-	{{ with $thread }}
-		{{ partial "comments/list.html" . }}
-	{{ end }}
-	{{ partial "message-form.html" (dict "page" . "comments" $thread.comments) }}
-</article>
-<footer class="page-nav">
-	<nav aria-label="页脚">
-		<a href="{{ $homeURL }}">返回首页</a>
-		<a href="#top">回到顶部</a>
-	</nav>
-</footer>
+		{{ partial "table-of-contents.html" . }}
+		<div itemprop="articleBody">
+			{{ .Content }}
+		</div>
+		{{ $thread := index (partialCached "comments/index.html" site "comments-index") .File.ContentBaseName }}
+		{{ with $thread }}
+			{{ partial "comments/list.html" . }}
+		{{ end }}
+		{{ partial "message-form.html" (dict "page" . "comments" $thread.comments) }}
+	</article>
+{{ end }}
 {{ end }}

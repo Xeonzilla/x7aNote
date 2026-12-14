@@ -1,37 +1,29 @@
 {{ define "main" }}
-{{ $homeURL := "/" | relURL }}
-<nav class="page-nav" id="top" aria-label="页首">
-	<a href="{{ $homeURL }}">返回首页</a>
-</nav>
-<article>
-	<h1>{{ .Title }}</h1>
-	{{ $metadata := partial "page-metadata.html" . }}
-	<div class="article-meta">
-		<div>
-			<time datetime="{{ $metadata.date }}">{{ $metadata.date }}</time>发布
-		</div>
-		{{ with $metadata.lastmod }}
+{{ with partial "document-nav.html" (dict "page" . "homeURL" ("/" | relURL)) }}
+	<article>
+		<h1>{{ .Title }}</h1>
+		{{ $metadata := partial "page-metadata.html" . }}
+		<div class="article-meta">
 			<div>
-				<time datetime="{{ . }}">{{ . }}</time>更新
+				<time datetime="{{ $metadata.date }}">{{ $metadata.date }}</time>发布
 			</div>
-		{{ end }}
-		{{ with $metadata.tags }}
-			<div class="article-meta-tags">
-				{{ range . }}
-					<a href="{{ .RelPermalink }}">#{{ .Title }}</a>
-				{{ end }}
-			</div>
-		{{ end }}
-	</div>
-	{{ partial "table-of-contents.html" . }}
-	<div>
-		{{ .Content }}
-	</div>
-</article>
-<footer class="page-nav">
-	<nav aria-label="页脚">
-		<a href="{{ $homeURL }}">返回首页</a>
-		<a href="#top">回到顶部</a>
-	</nav>
-</footer>
+			{{ with $metadata.lastmod }}
+				<div>
+					<time datetime="{{ . }}">{{ . }}</time>更新
+				</div>
+			{{ end }}
+			{{ with $metadata.tags }}
+				<div class="article-meta-tags">
+					{{ range . }}
+						<a href="{{ .RelPermalink }}">#{{ .Title }}</a>
+					{{ end }}
+				</div>
+			{{ end }}
+		</div>
+		{{ partial "table-of-contents.html" . }}
+		<div>
+			{{ .Content }}
+		</div>
+	</article>
+{{ end }}
 {{ end }}
