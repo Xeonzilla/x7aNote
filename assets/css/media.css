@@ -97,8 +97,9 @@ body:has(.image-zoom-popover:popover-open) {
     gap: var(--space-s);
 
     > .image-row-item {
-      /* Proportional flex-grow from per-page generated ratio classes keeps row images equal in height. */
-      flex: var(--image-row-ratio, 1) 1 0;
+      /* TODO: Replace per-page ratio stylesheets with typed attr() once the full browser baseline supports it. */
+      /* Ratios have eight decimal places. Scale even the smallest positive weight to 1 so Flexbox fills the row. */
+      flex: calc(1e8 * var(--image-row-ratio, 1)) 1 0;
       min-inline-size: 0;
       margin: 0;
 
