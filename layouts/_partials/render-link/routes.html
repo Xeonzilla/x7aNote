@@ -1,16 +1,16 @@
-{{- $routes := dict -}}
+{{- $routes := collections.NewScratch -}}
 
 {{- range site.Pages -}}
 	{{- with .RelPermalink -}}
-		{{- $routes = merge $routes (dict . true) -}}
+		{{- $routes.Set . true -}}
 	{{- end -}}
 	{{- range .OutputFormats -}}
-		{{- $routes = merge $routes (dict .RelPermalink true) -}}
+		{{- $routes.Set .RelPermalink true -}}
 	{{- end -}}
 {{- end -}}
 
 {{- range (slice "robots.txt" "sitemap.xml") | append (partial "render-link/static-files.html" "") -}}
-	{{- $routes = merge $routes (dict (relURL .) true) -}}
+	{{- $routes.Set (relURL .) true -}}
 {{- end -}}
 
-{{- return $routes -}}
+{{- return $routes.Values -}}
