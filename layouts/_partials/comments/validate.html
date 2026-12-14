@@ -1,4 +1,4 @@
-{{- if not (strings.TrimSpace (default "" .Params.author)) -}}
+{{- if not (strings.ContainsNonSpace (default "" .Params.author)) -}}
 	{{- partial "fail.html" (dict
 		"area" "comment"
 		"problem" "missing required front matter"
@@ -20,7 +20,7 @@
 	)
 	-}}
 {{- end -}}
-{{- if not (strings.TrimSpace .RawContent) -}}
+{{- if not (strings.ContainsNonSpace .RawContent) -}}
 	{{- partial "fail.html" (dict
 		"area" "comment"
 		"problem" "empty comment body"

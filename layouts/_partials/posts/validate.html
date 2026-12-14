@@ -1,5 +1,5 @@
 {{- /* Post validation runs before shared head work through the base validate block. */ -}}
-{{- if not (strings.TrimSpace .Title) -}}
+{{- if not (strings.ContainsNonSpace .Title) -}}
 	{{- partial "fail.html" (dict
 		"area" "content"
 		"problem" "missing required front matter"
