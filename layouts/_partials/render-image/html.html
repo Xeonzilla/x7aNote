@@ -3,8 +3,8 @@
 	{{- $altText := strings.TrimSpace $.hook.PlainText -}}
 	{{- if $.hook.IsBlock -}}
 		{{- $ratioClass := "" -}}
-		{{- if $.hook.Page.Store.Get "inImageRow" -}}
-			{{- /* The image-row shortcode sets inImageRow; head/styles.html turns the collected ratios into external CSS to satisfy the strict CSP. */ -}}
+		{{- if eq hugo.Context.MarkupScope "image-row" -}}
+			{{- /* head/styles.html turns the collected ratios into external CSS to satisfy the strict CSP. */ -}}
 			{{- $ratioClass = printf "image-row-ratio-%dx%d" .Width .Height -}}
 			{{- $.hook.Page.Store.SetInMap "imageRowRatios" $ratioClass (dict
 				"class" $ratioClass
