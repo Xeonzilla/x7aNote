@@ -1,14 +1,9 @@
 {{- /* Fetch the configured fonts shared by generated Open Graph images. */ -}}
-{{- $fontSpecs := slice
-	(dict "name" "regular" "url" site.Params.open_graph.regular_font_url)
-	(dict "name" "medium" "url" site.Params.open_graph.medium_font_url)
+{{- $fonts := collections.NewScratch -}}
+{{- range $name, $url := dict
+	"regular" site.Params.open_graph.regular_font_url
+	"medium" site.Params.open_graph.medium_font_url
 -}}
-{{- $fonts := dict -}}
-
-{{- range $fontSpecs -}}
-	{{- $name := .name -}}
-	{{- $url := .url -}}
-	{{- $font := "" -}}
 	{{- with try (resources.GetRemote $url (dict "timeout" "60s")) -}}
 		{{- with .Err -}}
 			{{- partial "fail.html" (dict
@@ -21,7 +16,7 @@
 			)
 			-}}
 		{{- else with .Value -}}
-			{{- $font = . -}}
+			{{- $fonts.Set $name . -}}
 		{{- else -}}
 			{{- partial "fail.html" (dict
 				"area" "open graph"
@@ -34,7 +29,5 @@
 			-}}
 		{{- end -}}
 	{{- end -}}
-	{{- $fonts = merge $fonts (dict $name $font) -}}
 {{- end -}}
-
-{{- return $fonts -}}
+{{- return $fonts.Values -}}
