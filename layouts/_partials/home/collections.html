@@ -46,7 +46,7 @@
 {{/* .Lastmod falls back to .Date for feed activity ordering, so only later timestamps are actual updates. */ -}}
 {{- $modifiedPosts := slice -}}
 {{- range $remainingPosts -}}
-	{{- if gt .Lastmod.Unix .Date.Unix -}}
+	{{- if .Lastmod.After .Date -}}
 		{{- $modifiedPosts = $modifiedPosts | append . -}}
 	{{- end -}}
 {{- end -}}

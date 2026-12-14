@@ -35,13 +35,13 @@
 		-}}
 	{{- end -}}
 {{- end -}}
-{{- if lt .Lastmod.Unix .Date.Unix -}}
+{{- if .Lastmod.Before .Date -}}
 	{{- partial "fail.html" (dict
 		"area" "content"
 		"problem" "lastmod is before date"
 		"location" .File.Path
 		"expected" "lastmod on or after date"
-		"got" (printf "date = %s, lastmod = %s" (.Date.Format "2006-01-02") (.Lastmod.Format "2006-01-02"))
+		"got" (printf "date = %s, lastmod = %s" .Date .Lastmod)
 		"fix" "fix or remove lastmod"
 	)
 	-}}
