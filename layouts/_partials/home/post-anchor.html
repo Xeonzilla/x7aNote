@@ -1,0 +1,6 @@
+{{- /* Preserve the public slug, including dots. Reserve the fixed IDs in baseof.html and home.html even when the featured section is absent. */ -}}
+{{- $slug := path.Base (urls.Parse .RelPermalink).Path -}}
+{{- if in (slice "main-content" "latest" "featured" "updated" "others") $slug -}}
+	{{- return (printf "post:%s" $slug) -}}
+{{- end -}}
+{{- return $slug -}}
