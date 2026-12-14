@@ -1,4 +1,4 @@
-{{- /* Turn an image render hook context (or cover/context.html) into its published resource: validate the object key, fetch it from the controlled origin, and republish it under a content-addressed name. Returns false after reporting an error. */ -}}
+{{- /* Validate the image hook or cover context before sharing the published resource across output formats. */ -}}
 {{- if eq .Page.Section "comments" -}}
 	{{- partial "fail.html" (dict
 		"area" "comment"
@@ -26,47 +26,4 @@
 	{{- return false -}}
 {{- end -}}
 
-{{- $url := urls.JoinPath site.Params.remote_images.base_url $objectKey -}}
-{{- $result := try (resources.GetRemote $url (dict "headers" (dict site.Params.remote_images.fetch_header_name site.Params.remote_images.fetch_header_value))) -}}
-{{- if $result.Err -}}
-	{{- partial "fail.html" (dict
-		"area" "remote image"
-		"problem" "failed to load remote image resource"
-		"location" .Page.File.Path
-		"expected" (printf "a fetchable resource with a resolvable media type at %q" $url)
-		"got" (printf "%s" $result.Err)
-		"fix" "check the remote image URL, Content-Type, and Cloudflare allow-header rule; set remote_images.fetch_header_value in config/_default/params.toml locally or HUGOxPARAMSxREMOTE_IMAGESxFETCH_HEADER_VALUE on Vercel; Hugo caches failed responses, so rebuild with --ignoreCache after fixing the origin"
-	)
-	-}}
-	{{- return false -}}
-{{- end -}}
-
-{{- /* resources.GetRemote returns nil without an error for a 404, so a mistyped image name lands here. */ -}}
-{{- if not $result.Value -}}
-	{{- partial "fail.html" (dict
-		"area" "remote image"
-		"problem" "remote fetch returned no resource"
-		"location" .Page.File.Path
-		"expected" (printf "a resource value from %q" $url)
-		"got" "<nil>"
-		"fix" "check the image file name and that the object exists at the origin"
-	)
-	-}}
-	{{- return false -}}
-{{- end -}}
-{{- if not (reflect.IsImageResourceWithMeta $result.Value) -}}
-	{{- partial "fail.html" (dict
-		"area" "remote image"
-		"problem" "unsupported remote image resource"
-		"location" .Page.File.Path
-		"expected" "an image resource with width and height metadata"
-		"got" (printf "media type %q" $result.Value.MediaType.Type)
-		"fix" "serve the remote file as a Hugo-supported image format with the correct Content-Type"
-	)
-	-}}
-	{{- return false -}}
-{{- end -}}
-
-{{- /* Content-addressed public URLs keep source paths and slugs private. */ -}}
-{{- $digest := substr ($result.Value.Content | crypto.Hash "sha256") 0 16 -}}
-{{- return (resources.Copy (printf "images/%s.%s" $digest (index $result.Value.MediaType.Suffixes 0)) $result.Value) -}}
+{{- return (partialCached "render-image/publish.html" (dict "objectKey" $objectKey "location" .Page.File.Path) $objectKey) -}}
