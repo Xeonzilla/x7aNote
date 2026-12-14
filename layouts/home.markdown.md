@@ -21,7 +21,7 @@ Site guide:
 - Site guide: {{ "llms.txt" | absURL }}
 - Sitemap: {{ "sitemap.xml" | absURL }}
 
-HTML pages are canonical for human readers and use trailing slashes, such as {{ "about/" | absURL }} and {{ (index (site.GetPage "tags").Pages 0).Permalink }}. Only the home page, the about page, and articles have Markdown alternates; each sits at its canonical path with a .md suffix, such as {{ "about.md" | absURL }} or /<post-slug>.md, and its canonical HTML URL is that path without the suffix. For the about page and articles, appending /index.md to the HTML path also redirects to the Markdown alternate, for example /<post-slug>/index.md.
+HTML pages are canonical for human readers and use trailing slashes, such as {{ "about/" | absURL }} and {{ (index (site.GetPage "tags").Pages 0).Permalink }}. Only the home page, the about page, and articles have Markdown alternates; each sits at its canonical path with a .md suffix, such as {{ "about.md" | absURL }} or `/<post-slug>.md`, and its canonical HTML URL is that path without the suffix. For the about page and articles, appending /index.md to the HTML path also redirects to the Markdown alternate, for example `/<post-slug>/index.md`.
 
 ## 最近发布
 
