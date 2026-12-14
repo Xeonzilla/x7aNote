@@ -1,8 +1,8 @@
-{{/* Split a non-empty linear collection into compact-list columns of four; callers provide the outer grid and item renderer. */}}
-{{ range seq 0 4 (sub (len .items) 1) }}
+{{/* .Page selects the view for each post or ordered taxonomy entry. Pass the original item so the tag view can read .Count. */}}
+{{ range seq 0 4 (sub (len .) 1) }}
 	<div class="compact-list">
-		{{ range first 4 (after . $.items) }}
-			{{ partial $.itemPartial . }}
+		{{ range first 4 (after . $) }}
+			{{ .Page.Render "_views/compact-list-item" . }}
 		{{ end }}
 	</div>
 {{ end }}

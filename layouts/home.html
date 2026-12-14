@@ -85,7 +85,7 @@
 	<h2 class="index-section-heading" id="others">其他文章</h2>
 	{{ range $collections.remainingGroups }}
 		<h3 class="index-section-heading">{{ .Key }}</h3>
-		{{ partial "compact-list-columns.html" (dict "items" .Pages "itemPartial" "posts/compact-list-item.html") }}
+		{{ partial "compact-list-columns.html" .Pages }}
 	{{ end }}
 </div>
 {{ end }}

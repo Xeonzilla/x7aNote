@@ -5,11 +5,7 @@
 <h1>标签</h1>
 {{ with .Data.Terms.Alphabetical }}
 	<div class="compact-list-grid">
-		{{ partial "compact-list-columns.html" (dict
-			"items" .
-			"itemPartial" "tags/compact-list-item.html"
-		)
-		}}
+		{{ partial "compact-list-columns.html" . }}
 	</div>
 {{ end }}
 {{ end }}
