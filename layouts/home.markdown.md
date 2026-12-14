@@ -26,7 +26,7 @@ HTML pages are canonical for human readers and use trailing slashes, such as {{ 
 ## 最近发布
 
 {{ range $collections.latestPosts -}}
-- [{{ .Title }}]({{ (.OutputFormats.Get "markdown").Permalink }}) ({{ .Date.Format "2006-01-02" }})
+- {{ partial "markdown/post-link.md" . }} ({{ .Date.Format "2006-01-02" }})
 {{ end }}
 {{ if $collections.featuredPosts -}}
 ## 推荐阅读
@@ -36,20 +36,20 @@ HTML pages are canonical for human readers and use trailing slashes, such as {{ 
 {{ .note }}
 {{ end }}
 {{ range $collections.featuredPosts -}}
-- [{{ .Title }}]({{ (.OutputFormats.Get "markdown").Permalink }}) ({{ .Date.Format "2006-01-02" }})
+- {{ partial "markdown/post-link.md" . }} ({{ .Date.Format "2006-01-02" }})
 {{ end }}
 {{ end -}}
 ## 最近更新
 
 {{ range $collections.recentlyUpdatedPosts -}}
-- [{{ .Title }}]({{ (.OutputFormats.Get "markdown").Permalink }}) ({{ .Lastmod.Format "2006-01-02" }})
+- {{ partial "markdown/post-link.md" . }} ({{ .Lastmod.Format "2006-01-02" }})
 {{ end }}
 ## 其他文章
 {{ range $collections.remainingGroups }}
 ### {{ .Key }}
 
 {{ range .Pages -}}
-- [{{ .Title }}]({{ (.OutputFormats.Get "markdown").Permalink }}) ({{ .Date.Format "2006-01-02" }})
+- {{ partial "markdown/post-link.md" . }} ({{ .Date.Format "2006-01-02" }})
 {{ end -}}
 {{ end -}}
 {{/* gotmplfmt-ignore-end */ -}}
