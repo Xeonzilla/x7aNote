@@ -6,7 +6,7 @@
 	"scheme" $scheme
 -}}
 
-{{- if or (and $scheme (not (in (slice "http" "https" "mailto") $scheme))) (and (not $scheme) $url.Host) -}}
+{{- if or (and $scheme (ne $scheme "http" "https" "mailto")) (and (not $scheme) $url.Host) -}}
 	{{- partial "fail.html" (dict
 		"area" "link"
 		"problem" "unsupported URL"
@@ -18,7 +18,7 @@
 	-}}
 	{{- return $link -}}
 {{- end -}}
-{{- if and (in (slice "http" "https") $scheme) (not $url.Host) -}}
+{{- if and (eq $scheme "http" "https") (not $url.Host) -}}
 	{{- partial "fail.html" (dict
 		"area" "link"
 		"problem" "missing HTTP(S) URL host"

@@ -5,7 +5,7 @@
 	{{- range site.Pages }}
 		{{- if and .Permalink (not .Sitemap.Disable) }}
 			{{- $lastmod := .Lastmod -}}
-			{{- if or .IsHome (eq .Kind "taxonomy") (eq .Kind "term") }}
+			{{- if eq .Kind "home" "taxonomy" "term" }}
 				{{- /* A listing is as fresh as the newest post it lists; an empty one carries no lastmod. */ -}}
 				{{- $lastmod = "" -}}
 				{{- range first 1 (cond (eq .Kind "term") .Pages $posts).ByLastmod.Reverse }}

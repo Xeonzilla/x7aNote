@@ -33,7 +33,7 @@
 {{- end -}}
 {{- with .Params.site -}}
 	{{- $siteURL := (try (urls.Parse .)).Value -}}
-	{{- if or (not $siteURL) (not (in (slice "http" "https") (lower $siteURL.Scheme))) (not $siteURL.Host) -}}
+	{{- if or (not $siteURL) (ne (lower $siteURL.Scheme) "http" "https") (not $siteURL.Host) -}}
 		{{- partial "fail.html" (dict
 			"area" "comment"
 			"problem" "invalid site URL"
