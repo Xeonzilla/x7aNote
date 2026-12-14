@@ -42,15 +42,16 @@
 		{{- end -}}
 	{{- end -}}
 {{- end -}}
+{{- $remainingPosts := $posts | complement $latestPosts $featuredPosts -}}
 {{/* .Lastmod falls back to .Date for feed activity ordering, so only later timestamps are actual updates. */ -}}
 {{- $modifiedPosts := slice -}}
-{{- range $posts -}}
+{{- range $remainingPosts -}}
 	{{- if gt .Lastmod.Unix .Date.Unix -}}
 		{{- $modifiedPosts = $modifiedPosts | append . -}}
 	{{- end -}}
 {{- end -}}
-{{- $recentlyUpdatedPosts := first 3 (sort (complement (union $latestPosts $featuredPosts) $modifiedPosts) "Lastmod" "desc") -}}
-{{- $remainingGroups := (complement (union (union $latestPosts $featuredPosts) $recentlyUpdatedPosts) $posts).GroupByDate "2006" -}}
+{{- $recentlyUpdatedPosts := first 3 (sort $modifiedPosts "Lastmod" "desc") -}}
+{{- $remainingGroups := ($remainingPosts | complement $recentlyUpdatedPosts).GroupByDate "2006" -}}
 {{- return (dict
 	"posts" $posts
 	"latestPosts" $latestPosts
