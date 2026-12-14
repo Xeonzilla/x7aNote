@@ -13,6 +13,7 @@
 			-}}
 		{{- end -}}
 		<figure{{ with $ratioClass }} class="image-row-item {{ . }}"{{ end }}>
+			{{- /* Each image-row RenderString call restarts .Ordinal, so zoom IDs need a page-wide counter per role. */ -}}
 			{{- $zoomOrdinal := default 0 ($.hook.Page.Store.Get (printf "imageZoomOrdinal-%s" $.role)) -}}
 			{{- $.hook.Page.Store.Set (printf "imageZoomOrdinal-%s" $.role) (add $zoomOrdinal 1) -}}
 			{{- $zoomID := printf "image-zoom-%s-%d" $.role $zoomOrdinal -}}
