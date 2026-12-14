@@ -1,7 +1,7 @@
 {{- /* Build and validate the site-wide comment index once for cached lookup during rendering. */ -}}
-{{- $commentsByPost := dict -}}
-{{- $threads := dict -}}
+{{- $threads := collections.NewScratch -}}
 {{- with site.GetPage "comments" -}}
+	{{- $commentsByPost := collections.NewScratch -}}
 	{{- range .RegularPagesRecursive -}}
 		{{- $postSlug := strings.TrimSuffix "/" (strings.TrimPrefix "comments/" (replace .File.Dir "\\" "/")) -}}
 		{{- $post := site.GetPage (printf "/posts/%s" $postSlug) -}}
@@ -17,13 +17,12 @@
 			-}}
 			{{- continue -}}
 		{{- end -}}
-		{{- $comments := default (slice) (index $commentsByPost $postSlug) -}}
-		{{- $commentsByPost = merge $commentsByPost (dict $postSlug ($comments | append .)) -}}
+		{{- $commentsByPost.Add $postSlug (slice .) -}}
 	{{- end -}}
-	{{- range $postSlug, $comments := $commentsByPost -}}
+	{{- range $postSlug, $comments := $commentsByPost.Values -}}
 		{{- $comments = sort $comments "File.BaseFileName" -}}
-		{{- $earlier := dict -}}
-		{{- $replyTargets := dict -}}
+		{{- $earlier := collections.NewScratch -}}
+		{{- $replyTargets := collections.NewScratch -}}
 		{{- range $position, $comment := $comments -}}
 			{{- partial "comments/validate.html" . -}}
 			{{- $numberText := .File.BaseFileName -}}
@@ -52,8 +51,8 @@
 			{{- end -}}
 			{{- if isset .Params "replyto" -}}
 				{{- /* replyto is int or string depending on YAML quoting and leading zeros; %02v is the only form that pads both. */ -}}
-				{{- with index $earlier (printf "%02v" .Params.replyto) -}}
-					{{- $replyTargets = merge $replyTargets (dict $numberText .) -}}
+				{{- with $earlier.Get (printf "%02v" .Params.replyto) -}}
+					{{- $replyTargets.Set $numberText . -}}
 				{{- else -}}
 					{{- $expectedTarget := cond
 						(gt $position 0)
@@ -71,9 +70,9 @@
 					-}}
 				{{- end -}}
 			{{- end -}}
-			{{- $earlier = merge $earlier (dict $numberText .) -}}
+			{{- $earlier.Set $numberText . -}}
 		{{- end -}}
-		{{- $threads = merge $threads (dict $postSlug (dict "comments" $comments "replyTargets" $replyTargets)) -}}
+		{{- $threads.Set $postSlug (dict "comments" $comments "replyTargets" $replyTargets.Values) -}}
 	{{- end -}}
 {{- end -}}
-{{- return $threads -}}
+{{- return $threads.Values -}}
