@@ -1,19 +1,19 @@
-{{/* Post summary card shared by home and tag term listings. */}}
-{{ $page := .page }}
+{{/* Home groups cards under section headings. On a tag page, cards sit directly under the page title. */}}
 {{ $date := .date.Format "2006-01-02" }}
+
 <article class="article-card">
-	{{ if eq (default 3 .headingLevel) 2 }}
-		<h2 class="article-card-title"{{ with .anchorID }} id="{{ . }}"{{ end }}>
-			<a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
-		</h2>
-	{{ else }}
-		<h3 class="article-card-title"{{ with .anchorID }} id="{{ . }}"{{ end }}>
-			<a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+	{{ if .listing.IsHome }}
+		<h3 class="article-card-title" id="{{ partial "home/post-anchor.html" .post }}">
+			<a href="{{ .post.RelPermalink }}">{{ .post.Title }}</a>
 		</h3>
+	{{ else }}
+		<h2 class="article-card-title">
+			<a href="{{ .post.RelPermalink }}">{{ .post.Title }}</a>
+		</h2>
 	{{ end }}
 	<time class="article-card-date" datetime="{{ $date }}">{{ $date }}</time>
 	<div class="article-card-tags">
-		{{ with $page.GetTerms "tags" }}
+		{{ with .post.GetTerms "tags" }}
 			{{ range . }}
 				<a href="{{ .RelPermalink }}">#{{ .Title }}</a>
 			{{ end }}
