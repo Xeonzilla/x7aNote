@@ -1,14 +1,14 @@
 {{- /* A fallback-less var() with no matching declaration drops its whole declaration silently at computed-value time; fallback references are legitimately optional, like the generated image-row ratio properties. */ -}}
 {{- $declared := slice -}}
 {{- range resources.Match "css/*.css" -}}
-	{{- range findRE `(--[A-Za-z0-9_-]+)\s*:` (replaceRE `(?s)/\*.*?\*/` "" .Content) -}}
-		{{- $declared = $declared | append (replaceRE `\s*:$` "" .) -}}
+	{{- range findRESubmatch `(--[A-Za-z0-9_-]+)\s*:` (replaceRE `(?s)/\*.*?\*/` "" .Content) -}}
+		{{- $declared = $declared | append (index . 1) -}}
 	{{- end -}}
 {{- end -}}
 {{- range resources.Match "css/*.css" -}}
 	{{- $location := .Name -}}
-	{{- range findRE `var\(\s*--[A-Za-z0-9_-]+\s*\)` (replaceRE `(?s)/\*.*?\*/` "" .Content) -}}
-		{{- $token := replaceRE `var\(\s*(--[A-Za-z0-9_-]+)\s*\)` "$1" . -}}
+	{{- range findRESubmatch `var\(\s*(--[A-Za-z0-9_-]+)\s*\)` (replaceRE `(?s)/\*.*?\*/` "" .Content) -}}
+		{{- $token := index . 1 -}}
 		{{- if not (in $declared $token) -}}
 			{{- partial "fail.html" (dict
 				"area" "css"
