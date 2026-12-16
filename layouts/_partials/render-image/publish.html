@@ -41,4 +41,4 @@
 
 {{- /* Content-addressed public URLs keep source paths and slugs private. */ -}}
 {{- $digest := substr ($result.Value.Content | crypto.Hash "sha256") 0 16 -}}
-{{- return (resources.Copy (printf "images/%s.%s" $digest (index $result.Value.MediaType.Suffixes 0)) $result.Value) -}}
+{{- return (resources.Copy (printf "images/%s%s" $digest $result.Value.MediaType.FirstSuffix.FullSuffix) $result.Value) -}}
