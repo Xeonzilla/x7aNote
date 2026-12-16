@@ -1,7 +1,10 @@
-{{- /* Plain-text opening paragraph of the rendered content. Quoted material and footnote markers are skipped so that provenance notes, epigraphs, and reference numbers never become a page description. */ -}}
-{{- $content := replaceRE `(?s)<blockquote>.*?</blockquote>|<sup[^>]*>.*?</sup>` "" .Content -}}
+{{- /* Opening source notes and epigraphs use single-level blockquotes. Exclude them, footnote markers, and Goldmark's trailing footnotes from the prose shared by page descriptions and Atom. */ -}}
+{{- $content := replaceRE `(?s)<blockquote\b[^>]*>.*?</blockquote>|<sup\b[^>]*>.*?</sup>|<div class="footnotes".*` "" .Content -}}
 {{- $lede := "" -}}
-{{- with findRE `(?s)<p>.*?</p>` $content 1 -}}
-	{{- $lede = index . 0 | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- range findRE `(?s)<p\b[^>]*>.*?</p>` $content -}}
+	{{- $lede = . | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+	{{- if $lede -}}
+		{{- break -}}
+	{{- end -}}
 {{- end -}}
 {{- return $lede -}}

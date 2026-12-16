@@ -11,9 +11,9 @@
 	{{- with partial "lede.html" . -}}
 		{{- $description = . -}}
 		{{- if gt (strings.RuneCount .) 80 -}}
-			{{- /* Search snippets and social cards show roughly 80 CJK characters. Prefer ending on a sentence inside that limit. */ -}}
+			{{- /* Allow a sentence ending in place of the ellipsis after 80 characters, plus up to three closing marks. */ -}}
 			{{- $description = truncate 80 "…" . -}}
-			{{- with findRE `^.*[。！？][”」』）]*` (substr . 0 80) 1 -}}
+			{{- with findRE `^.{0,80}[。！？][。！？”’」』）】》"']{0,3}` . 1 -}}
 				{{- if ge (strings.RuneCount (index . 0)) 40 -}}
 					{{- $description = index . 0 -}}
 				{{- end -}}
