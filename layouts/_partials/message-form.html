@@ -2,11 +2,12 @@
 {{- /* Message submission stays static-first: mailto plus a no-JS hosted form. */ -}}
 {{- $messageEmail := site.Params.message_email -}}
 {{- $formSuccessURL := ref .page "/message-sent" -}}
-{{- $subject := printf "关于《%s》的留言" .page.Title -}}
+{{- $title := replaceRE `[\r\n]+` " " .page.Title -}}
+{{- $subject := printf "关于《%s》的留言" $title -}}
 {{- /* Replying needs an existing comment, so the reply line and field appear only on posts that have comments. */ -}}
-{{- $body := printf "文章标题：%s\n文章标识：%s\n\n留言方式（公开/私密）：\n昵称：\n邮箱（选填，用于回复私密留言）：\n站点（选填，公开留言时展示）：\n%s\n留言内容：\n" .page.Title $postSlug (cond .comments "回复编号（选填，用于回应上方评论）：\n" "") -}}
-{{- /* querify encodes spaces as "+", but mailto URIs (RFC 6068) treat "+" literally; real plus signs are already "%2B", so only spaces need rewriting. */ -}}
-{{- $mailtoQuery := replace (querify "subject" $subject "body" $body) "+" "%20" -}}
+{{- $body := printf "文章标题：%s\n文章标识：%s\n\n留言方式（公开/私密）：\n昵称：\n邮箱（选填，用于回复私密留言）：\n站点（选填，公开留言时展示）：\n%s\n留言内容：\n" $title $postSlug (cond .comments "回复编号（选填，用于回应上方评论）：\n" "") -}}
+{{- /* RFC 6068 requires CRLF in the body. querify encodes literal plus signs as "%2B", so only spaces need rewriting from "+" to "%20". */ -}}
+{{- $mailtoQuery := replace (querify "subject" $subject "body" (replace $body "\n" "\r\n")) "+" "%20" -}}
 {{- $mailtoHref := printf "mailto:%s?%s" $messageEmail $mailtoQuery -}}
 <section>
 	<h2>留言</h2>

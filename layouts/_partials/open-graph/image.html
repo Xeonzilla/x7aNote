@@ -1,5 +1,5 @@
 {{- /* The home page supplies the shared site card; each post supplies its own card. */ -}}
-{{- $title := (cond .IsHome site.Title .Title) | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- $title := (cond .IsHome site.Title .Title) | replaceRE `\s+` " " | strings.TrimSpace -}}
 {{- if not $title -}}
 	{{- return false -}}
 {{- end -}}
