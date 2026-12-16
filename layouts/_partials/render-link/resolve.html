@@ -1,5 +1,18 @@
 {{- $destination := .Destination -}}
-{{- $url := urls.Parse $destination -}}
+{{- $parsed := try (urls.Parse $destination) -}}
+{{- with $parsed.Err -}}
+	{{- partial "fail.html" (dict
+		"area" "link"
+		"problem" "invalid URL"
+		"location" $.Page.File.Path
+		"expected" "a syntactically valid URL"
+		"got" (printf "%s" .)
+		"fix" "correct the URL syntax in the link destination"
+	)
+	-}}
+	{{- return (dict "destination" "#" "scheme" "") -}}
+{{- end -}}
+{{- $url := $parsed.Value -}}
 {{- $scheme := lower $url.Scheme -}}
 {{- $link := dict
 	"destination" $destination
@@ -58,6 +71,7 @@
 	{{- return $link -}}
 {{- end -}}
 
+{{- /* Match the literal path to reject encoded aliases and even an empty query string. */ -}}
 {{- $target := index (split $destination "#") 0 -}}
 {{- if not (index (partialCached "render-link/routes.html" site "render-link-routes") $target) -}}
 	{{- partial "fail.html" (dict
