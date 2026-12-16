@@ -3,7 +3,7 @@
 {{- with site.GetPage "comments" -}}
 	{{- $commentsByPost := collections.NewScratch -}}
 	{{- range .RegularPagesRecursive -}}
-		{{- $postSlug := strings.TrimSuffix "/" (strings.TrimPrefix "comments/" (replace .File.Dir "\\" "/")) -}}
+		{{- $postSlug := strings.TrimPrefix "comments/" (path.Dir .File.Path) -}}
 		{{- $post := site.GetPage (printf "/posts/%s" $postSlug) -}}
 		{{- if not (and $post $post.IsPage (eq $post.File.ContentBaseName $postSlug)) -}}
 			{{- partial "fail.html" (dict
@@ -50,7 +50,7 @@
 				-}}
 			{{- end -}}
 			{{- if isset .Params "replyto" -}}
-				{{- /* replyto is int or string depending on YAML quoting and leading zeros; %02v is the only form that pads both. */ -}}
+				{{- /* YAML may decode replyto as a number or a string. Pad both to match two-digit comment file names. */ -}}
 				{{- with $earlier.Get (printf "%02v" .Params.replyto) -}}
 					{{- $replyTargets.Set $numberText . -}}
 				{{- else -}}
