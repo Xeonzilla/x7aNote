@@ -3,6 +3,7 @@ set -euo pipefail
 
 check_hugo_version() {
   local current=""
+  local redirect
   local latest
 
   if [[ "$(hugo version 2>/dev/null || true)" =~ v?([0-9]+(\.[0-9]+){2}) ]]; then
@@ -14,20 +15,18 @@ check_hugo_version() {
     return 0
   fi
 
-  latest="$(
+  redirect="$(
     curl -fsSI --connect-timeout 3 --max-time 5 -o /dev/null -w '%{redirect_url}' \
       'https://github.com/gohugoio/hugo/releases/latest' \
       2>/dev/null \
       || true
   )"
-  latest="${latest%/}"
-  latest="${latest##*/}"
-  latest="${latest#v}"
 
-  if [[ -z "$current" || -z "$latest" || "$latest" == "latest" ]]; then
+  if [[ -z "$current" || ! "$redirect" =~ /releases/tag/v([0-9]+(\.[0-9]+){2})/?([?#].*)?$ ]]; then
     echo "Hugo version check skipped: unable to determine current or latest Hugo version."
     return 0
   fi
+  latest="${BASH_REMATCH[1]}"
 
   if [[ "$current" != "$latest" ]]; then
     echo "Hugo version notice: Vercel is using Hugo ${current}, while the latest release is ${latest}."
@@ -54,8 +53,9 @@ HUGO_ARTICLE_WORD_COUNT=1 hugo \
   exit "$build_status"
 }
 
-report="$(cat public/article-word-count.txt)"
-rm -- public/article-word-count.txt
-printf '%s\n' "$report"
+if [[ -f public/article-word-count.txt ]]; then
+  cat public/article-word-count.txt
+  rm -- public/article-word-count.txt
+fi
 
 wait "$version_check_pid" || true
