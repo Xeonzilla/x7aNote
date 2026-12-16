@@ -13,14 +13,16 @@
 {{- end -}}
 
 {{- $objectKey := printf "%s/%s" .Page.File.ContentBaseName .Destination -}}
-{{- if eq (len (findRE `^[a-z0-9][a-z0-9.-]*(/[a-z0-9][a-z0-9.-]*)*$` $objectKey 1)) 0 -}}
+{{- $keyPattern := `^[a-z0-9][a-z0-9.-]*(/[a-z0-9][a-z0-9.-]*)*$` -}}
+{{- if not (findRE $keyPattern $objectKey 1) -}}
+	{{- $invalidPrefix := not (findRE $keyPattern .Page.File.ContentBaseName 1) -}}
 	{{- partial "fail.html" (dict
 		"area" "remote image"
-		"problem" "invalid remote image object key"
+		"problem" (cond $invalidPrefix "invalid content file name for remote images" "invalid relative image path")
 		"location" .Page.File.Path
-		"expected" "a lowercase relative image path using letters, digits, dots, hyphens, and forward slashes"
-		"got" (printf "%q" $objectKey)
-		"fix" "rename the image and use a canonical relative path such as gallery/frame-01.avif"
+		"expected" "each path segment to start with a lowercase letter or digit and contain only lowercase letters, digits, dots, or hyphens"
+		"got" (printf "%q" (cond $invalidPrefix .Page.File.ContentBaseName .Destination))
+		"fix" (cond $invalidPrefix "rename the content file and its matching remote image directory" "use a relative image path such as gallery/frame-01.avif")
 	)
 	-}}
 	{{- return false -}}
