@@ -58,6 +58,16 @@
 				<figcaption{{ if eq (strings.TrimSpace .) $altText }} aria-hidden="true"{{ end }}>{{ . }}</figcaption>
 			{{- end }}
 		</figure>
+	{{- else if eq hugo.Context.MarkupScope "image-row" -}}
+		{{- partial "fail.html" (dict
+			"area" "content"
+			"problem" "inline image in image-row"
+			"location" $.hook.Page.File.Path
+			"expected" "one image per paragraph"
+			"got" $.hook.Destination
+			"fix" "put each image in its own paragraph with a blank line between images"
+		)
+		-}}
 	{{- else -}}
 		<img
 			src="{{ .RelPermalink }}"

@@ -29,7 +29,9 @@ tags:
 
 {{< image-row >}}
 ![篠澤広1st Single「光景」](01.avif "篠澤広1st Single「光景」")
+
 ![篠澤広2nd Single「コントラスト」](02.avif "篠澤広2nd Single「コントラスト」")
+
 ![篠澤広3rd Single「サンフェーデッド」](03.avif "篠澤広3rd Single「サンフェーデッド」")
 {{< /image-row >}}
 
