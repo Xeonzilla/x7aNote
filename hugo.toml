@@ -54,9 +54,6 @@ wrapStandAloneImageWithinParagraph = false
 [markup.highlight]
 noClasses = false
 
-[markup.tableOfContents]
-endLevel = 4
-
 [security.http]
 # Hugo cannot resolve remote AVIF through content analysis, so trust image/avif from the controlled origin.
 # GitHub Raw serves the remote Open Graph OTF fonts as application/octet-stream.

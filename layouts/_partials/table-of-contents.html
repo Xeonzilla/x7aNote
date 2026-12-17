@@ -1,9 +1,30 @@
-{{ with .TableOfContents }}
-	{{/* Hugo may emit empty lists for headings outside the configured levels. */ -}}
-	{{ if strings.Contains . "<a " }}
-		<details class="toc">
-			<summary id="toc-heading">目录</summary>
-			{{ replace . `<nav id="TableOfContents">` `<nav aria-labelledby="toc-heading">` 1 | safeHTML }}
-		</details>
-	{{ end }}
-{{ end }}
+{{- /* .TableOfContents hardcodes the nav tag and can emit empty lists for H1/H5-only pages.
+	Render the H2–H4 items first so we can label the nav and omit empty details without
+	matching Hugo's HTML. Revisit if Hugo supports both behaviors directly. */ -}}
+{{- with partial "inline/toc-items.html" .Fragments.Headings -}}
+	<details class="toc">
+		<summary id="toc-heading">目录</summary>
+		<nav aria-labelledby="toc-heading">
+			<ul>{{ . }}</ul>
+		</nav>
+	</details>
+{{- end -}}
+
+{{- define "partials/inline/toc-items.html" -}}
+{{- range . -}}
+	{{- if gt .Level 4 -}}
+		{{- continue -}}
+	{{- end -}}
+	{{- $children := partial "inline/toc-items.html" .Headings -}}
+	{{- if and .ID (ge .Level 2) -}}
+		<li>
+			{{- /* Preserve inline formatting: Hugo supplies .Title as HTML specifically for TOC links. */ -}}
+			<a href="#{{ .ID }}">{{ .Title | safeHTML }}</a>
+			{{ with $children }}<ul>{{ . }}</ul>{{ end }}
+		</li>
+	{{- else -}}
+		{{- /* Flatten H1 and Hugo's placeholders for skipped levels to avoid empty list items. */ -}}
+		{{- $children -}}
+	{{- end -}}
+{{- end -}}
+{{- end -}}
