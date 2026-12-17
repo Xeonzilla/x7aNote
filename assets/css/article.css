@@ -84,6 +84,13 @@ h1:has(+ .article-meta) {
   }
 }
 
+/* Keep Goldmark's U+21A9 backref arrow monochrome instead of falling back to color emoji. */
+.footnote-backref {
+  font-family:
+    "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "Noto Sans Symbols", sans-serif;
+  font-variant-emoji: text;
+}
+
 .comment-date {
   white-space: nowrap;
 }
