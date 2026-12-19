@@ -83,6 +83,12 @@ body {
   background-color: var(--color-highlight);
 }
 
+/* Keep separate from ::selection because Firefox 125-130 lacks ::target-text and would drop a shared selector list; merge once the Firefox baseline reaches 131+. */
+::target-text {
+  color: var(--color-ink);
+  background-color: var(--color-highlight);
+}
+
 :is(h2, h3, h4, h5, h6, li, div:not([popover])):target,
 sup:target > a {
   background-color: var(--color-highlight);
@@ -276,6 +282,12 @@ a,
   /* Keep selected links distinct from body text while clearing APCA Lc 75. */
   &::selection,
   & ::selection {
+    color: var(--color-accent-strong);
+  }
+
+  /* Keep separate from ::selection until the Firefox baseline reaches 131+. */
+  &::target-text,
+  & ::target-text {
     color: var(--color-accent-strong);
   }
 
