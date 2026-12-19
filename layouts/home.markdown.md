@@ -1,4 +1,3 @@
-{{- /* Markdown alternate of the home page: a machine-readable index of the same articles, in the same order, as the HTML grid. Everything below is literal output, so line breaks and trim markers are significant. */ -}}
 {{- $collections := partial "home/collections.html" . -}}
 {{/* gotmplfmt-ignore-start */ -}}
 ---
@@ -10,18 +9,7 @@ canonical: {{ .Permalink | jsonify }}
 
 > {{ site.Params.description }}
 
-This is the Markdown alternate of the home page. It lists the same articles as the HTML page, in the same order, and links each title to that article's Markdown alternate.
-
-Site guide:
-
-- Articles: every public article appears below; each title links to that article's Markdown alternate.
-- About: {{ "about/" | absURL }}
-- Tags: {{ "tags/" | absURL }}
-- Atom feed: {{ "feed.xml" | absURL }}
-- Site guide: {{ "llms.txt" | absURL }}
-- Sitemap: {{ "sitemap.xml" | absURL }}
-
-HTML pages are canonical for human readers and use trailing slashes, such as {{ "about/" | absURL }} and {{ "tags/" | absURL }}. Only the home page, the about page, and articles have Markdown alternates; each sits at its canonical path with a .md suffix, such as {{ "about.md" | absURL }} or `/<post-slug>.md`, and its canonical HTML URL is that path without the suffix. For the about page and articles, appending /index.md to the HTML path also redirects to the Markdown alternate, for example `/<post-slug>/index.md`.
+[关于]({{ ((site.GetPage "/about").OutputFormats.Get "markdown").Permalink }}) · [标签]({{ "tags/" | absURL }}) · [订阅 Atom]({{ "feed.xml" | absURL }})
 
 ## 最近发布
 
