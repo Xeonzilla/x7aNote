@@ -6,4 +6,4 @@
 	{{- end -}}
 {{- end -}}
 {{ partial "markdown/front-matter.html" (dict "page" . "coverURL" $coverURL) -}}
-{{- printf "\n%s\n" $body -}}
+{{- printf "\n# %s\n\n%s\n" (partial "markdown/title.md" .) $body -}}
