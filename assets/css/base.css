@@ -9,6 +9,18 @@
   }
 }
 
+@keyframes target-highlight {
+  0%,
+  100% {
+    background-color: transparent;
+  }
+
+  10%,
+  50% {
+    background-color: var(--color-highlight);
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -25,6 +37,8 @@ html {
   --color-muted: oklch(45.3% 0.005 91.5);
   /* Between Flexoki paper and base-50 to keep 700-step syntax colors at APCA Lc 75. */
   --color-code-surface: oklch(97.5% 0.015 94.2);
+  /* Kasumi Toyama (#FF5522, 36deg) tuned to Flexoki paper (ink Lc 87.5, strong accent Lc 78.5). */
+  --color-highlight: oklch(91.8% 0.054 36);
   /* Shared by main and .skip-link so the skip link aligns with the text column. */
   --content-measure: 46em;
   --font-size-reduced: 0.9rem;
@@ -64,10 +78,27 @@ body {
   text-wrap: pretty;
 }
 
-/* Kasumi Toyama (#FF5522, 36deg) tuned to Flexoki paper (ink Lc 87.5, strong accent Lc 78.5). */
 ::selection {
   color: var(--color-ink);
-  background-color: oklch(91.8% 0.054 36);
+  background-color: var(--color-highlight);
+}
+
+:is(h2, h3, h4, h5, h6, li, div:not([popover])):target,
+sup:target > a {
+  background-color: var(--color-highlight);
+
+  /* Keep links on the persistent highlight above APCA Lc 75. */
+  @media (prefers-reduced-motion: reduce) {
+    &:is(a),
+    & a {
+      color: var(--color-accent-strong);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    background-color: transparent;
+    animation: target-highlight 1.5s ease-out;
+  }
 }
 
 /* Keep in flow so the focused link never overlaps page content. */
