@@ -1,0 +1,8 @@
+{{- $link := partial "render-link/resolve.html" . -}}
+{{- $href := $link.destination -}}
+{{- if strings.HasPrefix $href "#" -}}
+	{{- $href = printf "%s%s" .Page.Permalink $href -}}
+{{- else if not $link.scheme -}}
+	{{- $href = $href | absURL -}}
+{{- end -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>{{- "" -}}
