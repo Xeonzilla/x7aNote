@@ -1,16 +1,14 @@
-{{- /* Expects page, pageTitle, and description from head.html. Articles get their own Open Graph image; every other page shares the site default. */ -}}
 {{- $isArticle := and .page.IsPage (eq .page.Section "posts") -}}
+{{- $openGraphTitle := cond $isArticle .pageTitle site.Title -}}
 {{- $openGraphImage := "" -}}
 {{- if $isArticle -}}
-	{{- $openGraphImage = partial "open-graph/image.html" .page -}}
+	{{- $openGraphImage = partial "open-graph/image.html" (dict "title" $openGraphTitle "article" .page) -}}
 {{- else -}}
-	{{- $openGraphImage = partialCached "open-graph/image.html" (site.GetPage "/") "default-open-graph-image" -}}
+	{{- $openGraphImage = partialCached "open-graph/image.html" (dict "title" $openGraphTitle "isHome" .page.IsHome) .page.IsHome -}}
 {{- end -}}
-{{- $openGraphTitle := cond $isArticle .pageTitle site.Title -}}
 <meta property="og:type" content="{{ cond $isArticle "article" "website" }}">
 <meta property="og:url" content="{{ .page.Permalink }}">
 <meta property="og:title" content="{{ .pageTitle }}">
-<meta property="og:description" content="{{ .description }}">
 <meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
 <meta property="og:site_name" content="{{ site.Title }}">
 {{- if $openGraphImage }}
@@ -30,7 +28,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="{{ .page.Permalink }}">
 <meta name="twitter:title" content="{{ .pageTitle }}">
-<meta name="twitter:description" content="{{ .description }}">
 {{- if $openGraphImage }}
 	<meta name="twitter:image" content="{{ $openGraphImage.Permalink }}">
 	<meta name="twitter:image:alt" content="{{ $openGraphTitle }}">

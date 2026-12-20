@@ -31,7 +31,7 @@ This is a static, text-first personal blog. HTML pages are canonical for humans;
 
 - [Robots](https://xeonzilla.top/robots.txt): Crawling rules and content-signal policy.
 - [Sitemap](https://xeonzilla.top/sitemap.xml): Discoverable public HTML pages.
-- [Atom Feed](https://xeonzilla.top/feed.xml): Feed of the latest original articles with plain-text summaries, full article HTML content, and canonical HTML entry links.
+- [Atom Feed](https://xeonzilla.top/feed.xml): Feed of the latest original articles with full article HTML content and canonical HTML entry links.
 - [Source Repository](https://github.com/Xeonzilla/x7aNote): Hugo sources for this site, including article Markdown, layouts, and configuration. Site code is licensed under MPL-2.0; original written content is licensed under CC BY-NC-SA 4.0 unless otherwise noted. See the [About page](https://xeonzilla.top/about/) for image and third-party content rights.
 
 ## Boundaries

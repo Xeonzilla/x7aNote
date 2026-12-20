@@ -1,5 +1,4 @@
-{{- /* The home page supplies the shared site card; each post supplies its own card. */ -}}
-{{- $title := (cond .IsHome site.Title .Title) | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- $title := .title | replaceRE `\s+` " " | strings.TrimSpace -}}
 {{- if not $title -}}
 	{{- return false -}}
 {{- end -}}
@@ -29,14 +28,16 @@
 {{- $fontSize := 82 -}}
 {{- $titleY := div $baseImage.Height 2 -}}
 {{- $name := "default" -}}
-{{- if .IsHome -}}
-	{{- $titleY = sub $titleY 42 -}}
-{{- else -}}
+{{- with .article -}}
 	{{- $name = .File.ContentBaseName -}}
 	{{- $fontSize = partial "open-graph/title-size.html" (dict "title" $title "path" .File.Path) -}}
 	{{- if not $fontSize -}}
 		{{- return false -}}
 	{{- end -}}
+{{- end -}}
+{{- if .isHome -}}
+	{{- $name = "home" -}}
+	{{- $titleY = sub $titleY 42 -}}
 {{- end -}}
 
 {{- $filters := slice (images.Text $title (dict
@@ -51,7 +52,7 @@
 )
 )
 -}}
-{{- if not .IsHome -}}
+{{- with .article -}}
 	{{- $filters = $filters | append (images.Text site.Title (dict
 		"alignx" "left"
 		"aligny" "top"
@@ -75,7 +76,8 @@
 		)
 		)
 	-}}
-{{- else -}}
+{{- end -}}
+{{- if .isHome -}}
 	{{- $filters = $filters | append (images.Text site.Params.description (dict
 		"alignx" "center"
 		"aligny" "center"

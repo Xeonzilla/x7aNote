@@ -6,27 +6,11 @@
 {{- else if eq .Kind "404" -}}
 	{{- $pageTitle = "404 页面不存在" -}}
 {{- end -}}
-{{- $description := site.Params.description -}}
-{{- if .IsPage -}}
-	{{- with partial "lede.html" . -}}
-		{{- $description = . -}}
-		{{- if gt (strings.RuneCount .) 80 -}}
-			{{- /* Allow a sentence ending in place of the ellipsis after 80 characters, plus up to three closing marks. */ -}}
-			{{- $description = truncate 80 "…" . -}}
-			{{- with findRE `^.{0,80}[。！？][。！？”’」』）】》"']{0,3}` . 1 -}}
-				{{- if ge (strings.RuneCount (index . 0)) 40 -}}
-					{{- $description = index . 0 -}}
-				{{- end -}}
-			{{- end -}}
-		{{- end -}}
-	{{- end -}}
-{{- end -}}
 {{- $repost := partial "posts/repost.html" . -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>{{ if not .IsHome }}{{ $pageTitle }} | {{ end }}{{ site.Title }}</title>
-<meta name="description" content="{{ $description }}">
 {{- if not $repost }}
 	<meta name="author" content="{{ site.Params.author }}">
 {{- end }}
@@ -45,4 +29,4 @@
 	<link rel="alternate" type="text/markdown" title="{{ $pageTitle }}" href="{{ .Permalink }}">
 {{- end }}
 <link rel="sitemap" href="{{ "sitemap.xml" | relURL }}">
-{{ partial "head/social-meta.html" (dict "page" . "pageTitle" $pageTitle "description" $description) }}
+{{ partial "head/social-meta.html" (dict "page" . "pageTitle" $pageTitle) }}
