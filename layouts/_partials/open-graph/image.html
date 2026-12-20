@@ -76,6 +76,24 @@
 		)
 		)
 	-}}
+	{{- $tags := slice -}}
+	{{- range .GetTerms "tags" -}}
+		{{- $tags = $tags | append (printf "#%s" .Title) -}}
+	{{- end -}}
+	{{- with delimit $tags " " -}}
+		{{- $filters = $filters | append (images.Text . (dict
+			"alignx" "left"
+			"aligny" "bottom"
+			"color" "#575653"
+			"font" $regularFont
+			"linespacing" 8
+			"size" 30
+			"x" 84
+			"y" (sub $baseImage.Height 72)
+		)
+		)
+		-}}
+	{{- end -}}
 {{- end -}}
 {{- if .isHome -}}
 	{{- $filters = $filters | append (images.Text site.Params.description (dict
