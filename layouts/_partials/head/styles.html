@@ -1,5 +1,4 @@
-{{- partialCached "head/css-token-check.html" site "css-token-check" -}}
-{{- partialCached "head/static-styles.html" site "static-styles" -}}
+{{- partialCached "head/static-styles.html" site -}}
 {{/* Per-page image-row ratios stay external to satisfy the strict CSP. */}}
 {{- if .HasShortcode "image-row" }}
 	{{/* Render content before reading ratio classes populated by image render hooks. */}}
@@ -10,7 +9,7 @@
 			{{- $ratioRules = $ratioRules | append (printf ".%s{--image-row-ratio:%s}" .class .ratio) -}}
 		{{- end -}}
 		{{- $ratioCSS := delimit $ratioRules "" -}}
-		{{- $ratioStyle := resources.FromString "css/image-row-ratios.min.css" $ratioCSS | css.Build (dict "minify" true) | fingerprint }}
+		{{- $ratioStyle := resources.FromString "css/image-row-ratios.css" $ratioCSS | css.Build (dict "minify" true) | fingerprint }}
 		<link rel="stylesheet" href="{{ $ratioStyle.RelPermalink }}" integrity="{{ $ratioStyle.Data.Integrity }}" crossorigin>
 	{{- end }}
 {{- end }}
