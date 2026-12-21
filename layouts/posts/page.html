@@ -2,6 +2,23 @@
 {{- partial "posts/validate.html" . -}}
 {{ end }}
 
+{{ define "head-extra" }}
+{{- /* Render the post before reading the gallery and image data collected by its hooks. */ -}}
+{{- $noop := .Content -}}
+{{- if .Store.Get "hasGallery" }}
+	{{- /* The CSP requires a same-origin stylesheet for the per-post image ratios. */ -}}
+	{{- with .Store.GetSortedMapValues "imagesBySize" }}
+		{{- $rules := slice -}}
+		{{- range . }}
+			{{- $ratio := div (float .Width) (float .Height) -}}
+			{{- $rules = $rules | append (printf `.image-row>ul>li:has(>figure img[width="%d"][height="%d"]){--image-row-ratio:%.8f}` .Width .Height $ratio) -}}
+		{{- end -}}
+		{{- $style := resources.FromString "css/image-row-ratios.css" (delimit $rules "") | css.Build (dict "minify" true) | fingerprint }}
+		<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}" crossorigin>
+	{{- end }}
+{{- end }}
+{{ end }}
+
 {{ define "main" }}
 {{ $homeURL := printf "%s#%s" ("/" | relURL) (partial "home/post-anchor.html" .) }}
 {{ with partial "document-nav.html" (dict "page" . "homeURL" $homeURL) }}

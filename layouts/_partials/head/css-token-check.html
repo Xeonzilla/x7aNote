@@ -1,4 +1,4 @@
-{{- /* Optional properties such as --image-row-ratio use var() fallbacks. Check only required references. */ -}}
+{{- /* Check only fallback-less var() references; optional properties with fallbacks are ignored. */ -}}
 {{- $css := replaceRE `(?s)/\*.*?\*/` "" .Content -}}
 {{- $declared := slice -}}
 {{- range findRESubmatch `(--[A-Za-z0-9_-]+)\s*:` $css -}}

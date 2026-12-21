@@ -1,4 +1,0 @@
-{{- $source := resources.Get "css/site.css" -}}
-{{- partial "head/css-token-check.html" $source -}}
-{{- $style := $source | css.Build (dict "minify" true) | fingerprint }}
-<link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}" crossorigin>

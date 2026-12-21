@@ -695,25 +695,30 @@ body:has(.image-zoom-popover:popover-open) {
   overflow: hidden;
 }
 
-.image-row > .image-row-items {
+.image-row > ul {
   display: flex;
   align-items: flex-start;
   gap: var(--space-s);
+  margin: 0;
+  padding-inline-start: 0;
+  list-style: none;
 
-  > .image-row-item {
-    /* TODO: Replace per-page ratio stylesheets with typed attr() once the full browser baseline supports it. */
+  > li {
     /* Ratios have eight decimal places. Scale even the smallest positive weight to 1 so Flexbox fills the row. */
     flex: calc(1e8 * var(--image-row-ratio, 1)) 1 0;
     min-inline-size: 0;
-    margin: 0;
 
-    > .image-zoom-trigger,
-    > .image-zoom-trigger > img {
-      inline-size: 100%;
-    }
+    > figure {
+      margin: 0;
 
-    > figcaption {
-      overflow-wrap: anywhere;
+      > .image-zoom-trigger,
+      > .image-zoom-trigger > img {
+        inline-size: 100%;
+      }
+
+      > figcaption {
+        overflow-wrap: anywhere;
+      }
     }
   }
 }

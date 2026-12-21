@@ -1,9 +1,0 @@
-{{/* Atom and Markdown share this template. Only the site's CSS lays out the images side by side. */}}
-<div class="image-row">
-	<div class="image-row-items">
-		{{/* Separate images with blank lines so Goldmark treats each as a block. */}}
-		{{/* .Page.Page reaches the article's Markup method through the shortcode page wrapper, including in Atom. */}}
-		{{- $row := .Page.Page.Markup "image-row" -}}
-		{{- $row.RenderString (dict "display" "block") .Inner -}}
-	</div>
-</div>

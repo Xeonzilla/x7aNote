@@ -1,0 +1,25 @@
+{{- $text := strings.TrimSpace .Text -}}
+{{- if ne .AlertType "gallery" -}}
+	{{- partial "fail.html" (dict
+		"area" "content"
+		"problem" "unsupported blockquote alert"
+		"location" .Page.File.Path
+		"expected" "[!gallery]"
+		"got" (printf "[!%s]" .AlertType)
+		"fix" "use > [!gallery] for an equal-height image row or write a regular blockquote"
+	)
+	-}}
+{{- else if not (and (hasPrefix $text "<ul>") (hasSuffix $text "</ul>")) -}}
+	{{- partial "fail.html" (dict
+		"area" "content"
+		"problem" "invalid gallery contents"
+		"location" .Page.File.Path
+		"expected" "an unordered list of images"
+		"got" "missing list or content outside the list"
+		"fix" "put each image on its own line starting with > - and move surrounding text outside the callout"
+	)
+	-}}
+{{- else -}}
+	{{- .Page.Store.Set "hasGallery" true -}}
+	<div class="image-row">{{ .Text }}</div>
+{{- end -}}

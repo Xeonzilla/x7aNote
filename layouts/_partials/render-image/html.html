@@ -2,21 +2,12 @@
 {{- with partial "render-image/resource.html" .hook -}}
 	{{- $altText := strings.TrimSpace $.hook.PlainText -}}
 	{{- if $.hook.IsBlock -}}
-		{{- $ratioClass := "" -}}
-		{{- if eq hugo.Context.MarkupScope "image-row" -}}
-			{{- /* head/styles.html turns the collected ratios into external CSS to satisfy the strict CSP. */ -}}
-			{{- $ratioClass = printf "image-row-ratio-%dx%d" .Width .Height -}}
-			{{- $.hook.Page.Store.SetInMap "imageRowRatios" $ratioClass (dict
-				"class" $ratioClass
-				"ratio" (printf "%.8f" (div (float .Width) (float .Height)))
-			)
-			-}}
+		{{- if eq $.role "content" -}}
+			{{- /* Gallery membership is known only after the nested images have rendered. */ -}}
+			{{- $.hook.Page.Store.SetInMap "imagesBySize" (printf "%dx%d" .Width .Height) . -}}
 		{{- end -}}
-		<figure{{ with $ratioClass }} class="image-row-item {{ . }}"{{ end }}>
-			{{- /* Each image-row RenderString call restarts .Ordinal, so zoom IDs need a page-wide counter per role. */ -}}
-			{{- $zoomOrdinal := default 0 ($.hook.Page.Store.Get (printf "imageZoomOrdinal-%s" $.role)) -}}
-			{{- $.hook.Page.Store.Set (printf "imageZoomOrdinal-%s" $.role) (add $zoomOrdinal 1) -}}
-			{{- $zoomID := printf "image-zoom-%s-%d" $.role $zoomOrdinal -}}
+		{{- $zoomID := printf "image-zoom-%s-%d" $.role $.hook.Ordinal -}}
+		<figure>
 			<button
 				class="image-zoom-trigger"
 				type="button"
@@ -58,16 +49,6 @@
 				<figcaption{{ if eq (strings.TrimSpace .) $altText }} aria-hidden="true"{{ end }}>{{ . }}</figcaption>
 			{{- end }}
 		</figure>
-	{{- else if eq hugo.Context.MarkupScope "image-row" -}}
-		{{- partial "fail.html" (dict
-			"area" "content"
-			"problem" "inline image in image-row"
-			"location" $.hook.Page.File.Path
-			"expected" "one image per paragraph"
-			"got" $.hook.Destination
-			"fix" "put each image in its own paragraph with a blank line between images"
-		)
-		-}}
 	{{- else -}}
 		<img
 			src="{{ .RelPermalink }}"
