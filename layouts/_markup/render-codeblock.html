@@ -1,5 +1,1 @@
-{{- $options := dict "hl_inline" true -}}
-{{- if eq .Type "astro" -}}
-	{{- $options = dict "hl_inline" true "type" "html" -}}
-{{- end -}}
-<pre tabindex="0" class="chroma">{{- (transform.HighlightCodeBlock . $options).Wrapped -}}</pre>
+<pre tabindex="0" class="chroma">{{- (transform.HighlightCodeBlock . (dict "hl_inline" true)).Wrapped -}}</pre>
