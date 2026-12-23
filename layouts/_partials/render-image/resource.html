@@ -9,7 +9,6 @@
 		"fix" "remove the image or replace it with an ordinary external link"
 	)
 	-}}
-	{{- return false -}}
 {{- end -}}
 
 {{- $objectKey := printf "%s/%s" .Page.File.ContentBaseName .Destination -}}
@@ -25,7 +24,6 @@
 		"fix" (cond $invalidPrefix "rename the content file and its matching remote image directory" "use a relative image path such as gallery/frame-01.avif")
 	)
 	-}}
-	{{- return false -}}
 {{- end -}}
 
 {{- return (partialCached "render-image/publish.html" (dict "objectKey" $objectKey "location" .Page.File.Path) $objectKey) -}}

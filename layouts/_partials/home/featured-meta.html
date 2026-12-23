@@ -12,7 +12,6 @@
 		"fix" "set featured in content/_index.md to a mapping with date, model, note, and posts"
 	)
 	-}}
-	{{- return (dict) -}}
 {{- end -}}
 {{- $slugs := index $rawFeatured "posts" -}}
 {{- if not (and (reflect.IsSlice $slugs) (eq (len $slugs) 3)) -}}
@@ -25,7 +24,6 @@
 		"fix" "list 3 post slugs in featured.posts or remove the entire featured mapping"
 	)
 	-}}
-	{{- return (dict) -}}
 {{- end -}}
 {{- $featuredDate := "" -}}
 {{- if isset $rawFeatured "date" -}}
@@ -79,7 +77,4 @@
 	)
 	-}}
 {{- end -}}
-{{- if and $featuredDate $featuredModel $featuredNote -}}
-	{{- return (dict "date" $featuredDate "model" $featuredModel "note" $featuredNote "posts" $slugs) -}}
-{{- end -}}
-{{- return (dict) -}}
+{{- return (dict "date" $featuredDate "model" $featuredModel "note" $featuredNote "posts" $slugs) -}}

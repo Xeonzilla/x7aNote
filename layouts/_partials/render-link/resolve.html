@@ -10,7 +10,6 @@
 		"fix" "correct the URL syntax in the link destination"
 	)
 	-}}
-	{{- return (dict "destination" "#" "scheme" "") -}}
 {{- end -}}
 {{- $url := $parsed.Value -}}
 {{- $scheme := lower $url.Scheme -}}
@@ -29,7 +28,6 @@
 		"fix" "use an allowed URL"
 	)
 	-}}
-	{{- return $link -}}
 {{- end -}}
 {{- if and (eq $scheme "http" "https") (not $url.Host) -}}
 	{{- partial "fail.html" (dict
@@ -41,7 +39,6 @@
 		"fix" "add // and a host, or replace the link with another allowed URL"
 	)
 	-}}
-	{{- return $link -}}
 {{- end -}}
 {{- if and $scheme (eq (strings.TrimPrefix "www." (lower $url.Hostname)) (urls.Parse site.BaseURL).Hostname) -}}
 	{{- partial "fail.html" (dict
@@ -53,7 +50,6 @@
 		"fix" "drop the scheme and host and use the target's root-relative canonical URL"
 	)
 	-}}
-	{{- return $link -}}
 {{- end -}}
 {{- if or $scheme (strings.HasPrefix $destination "#") -}}
 	{{- return $link -}}
@@ -68,7 +64,6 @@
 		"fix" "replace the page-relative URL with the target's root-relative canonical URL"
 	)
 	-}}
-	{{- return $link -}}
 {{- end -}}
 
 {{- /* Match the literal path to reject encoded aliases and even an empty query string. */ -}}

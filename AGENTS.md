@@ -70,7 +70,8 @@ hugo --environment production --cleanDestinationDir --panicOnWarning --printI18n
 
 - For a full content sweep, add `--buildDrafts --buildFuture --buildExpired` to the production command.
 - To verify remote resources, replace `--gc` with `--ignoreCache`. For release checks, also include the full content sweep flags. `--ignoreCache` bypasses existing files without refreshing them, and combining it with `--gc` can evict them.
-- If the only visible failure is a panic that a template is unused, a template error aborted rendering before that template ran. Rerun without `--panicOnWarning` to read the real error; structured `fail.html` errors do not abort rendering and are never hidden this way.
+- Start with the first `ERROR` in the build log. In diagnostics from `fail.html`, `Fix` suggests a correction and `Source` identifies the calling template. Since Hugo v0.173.0, `errorf` stops the current template execution. Rebuild after each fix to catch later errors on the same path.
+- An interrupted render can leave templates unused. If an unused-template panic obscures the cause, rerun without `--panicOnWarning` to see the full error trace. Verify the fix with the strict command above.
 - Documentation, agent guidance, deployment metadata, and other non-output changes do not require a Hugo build; use targeted validation instead.
 - A successful build is only the baseline. Inspect representative HTML, XML, Markdown, headers, images, links, or redirects when the changed contract needs it. Use temporary fixtures for relevant positive, negative, and boundary cases, then remove them.
 
