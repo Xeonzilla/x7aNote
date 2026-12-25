@@ -1,9 +1,6 @@
 {{- $routes := collections.NewScratch -}}
 
 {{- range site.Pages -}}
-	{{- with .RelPermalink -}}
-		{{- $routes.Set . true -}}
-	{{- end -}}
 	{{- range .OutputFormats -}}
 		{{- $routes.Set .RelPermalink true -}}
 	{{- end -}}
