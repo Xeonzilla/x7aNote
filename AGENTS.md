@@ -46,6 +46,7 @@
 - Open Graph images are generated PNGs. Keep article titles complete and on one line; do not shrink below the current minimum font size without recalibrating boundary images.
 - When changing Open Graph fonts, update the pinned URLs and `security.http.urls` together. Regenerate `data/open_graph/title_widths.json` from the Medium font's `hmtx` advance widths for U+0020 through U+007E in thousandths of an em. Check the 25-character CJK boundary and mixed-case Latin titles against the rendered PNGs.
 - Update `static/llms.txt` when changing the site title, author, base URL, Feed or sitemap paths, or Markdown URL policy.
+- Keep `static/.well-known/ai-catalog.json` in sync with the site title, base URL, and the URLs and media types of the reading guide, Markdown article index, and Atom feed. Keep each resource's ARD identifier stable across URL changes on the same domain.
 
 ## Implementation
 

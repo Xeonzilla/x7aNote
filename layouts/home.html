@@ -27,6 +27,7 @@
 <meta name="description" content="{{ site.Params.description }}">
 <meta property="og:description" content="{{ site.Params.description }}">
 <meta name="twitter:description" content="{{ site.Params.description }}">
+<link rel="ai-catalog" type="application/ai-catalog+json" href="{{ ".well-known/ai-catalog.json" | relURL }}">
 <script type="application/ld+json">{{ $graph | jsonify | safeJS }}</script>
 {{ end }}
 

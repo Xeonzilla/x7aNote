@@ -1,0 +1,38 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "x7aNote",
+    "documentationUrl": "https://xeonzilla.top/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:xeonzilla.top:reading-guide",
+      "displayName": "x7aNote reading guide",
+      "type": "text/plain",
+      "url": "https://xeonzilla.top/llms.txt",
+      "description": "How to retrieve articles in Markdown, cite their canonical HTML pages, and follow the site's content use policy.",
+      "representativeQueries": ["How should I read and cite an article from x7aNote?"]
+    },
+    {
+      "identifier": "urn:air:xeonzilla.top:article-index",
+      "displayName": "x7aNote article index",
+      "type": "text/markdown",
+      "url": "https://xeonzilla.top/index.md",
+      "description": "Markdown links to all articles on this Chinese-language blog about anime, manga, visual novels, reading, and web development.",
+      "representativeQueries": [
+        "Find articles about Hugo on x7aNote.",
+        "Find Xeonzilla's anime reviews."
+      ]
+    },
+    {
+      "identifier": "urn:air:xeonzilla.top:atom-feed",
+      "displayName": "x7aNote Atom feed",
+      "type": "application/atom+xml",
+      "url": "https://xeonzilla.top/feed.xml",
+      "description": "Recently published or updated original articles, with full HTML content and canonical links.",
+      "representativeQueries": [
+        "Which original articles has Xeonzilla published or updated recently?"
+      ]
+    }
+  ]
+}
