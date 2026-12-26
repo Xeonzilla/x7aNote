@@ -615,19 +615,25 @@ h1:has(+ .article-meta) {
 
 /* Images */
 
-.image-zoom-trigger {
+.image-zoom-frame {
   display: block;
+  position: relative;
   inline-size: fit-content;
   max-inline-size: 100%;
   margin-inline: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: zoom-in;
 
   > img {
     display: block;
   }
+}
+
+.image-zoom-trigger {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
 }
 
 .image-zoom-popover {
@@ -659,9 +665,12 @@ h1:has(+ .article-meta) {
   }
 }
 
-/* Without Popover API support, fixed overlays render permanently on load and block the page.
-   Keep top-level (target browsers predate nesting) and after the base rule so display: none wins. */
+/* Keep top-level for browsers that predate nesting. */
 @supports not selector(:popover-open) {
+  .image-zoom-trigger {
+    display: none;
+  }
+
   .image-zoom-popover {
     display: none;
   }
@@ -711,8 +720,8 @@ body:has(.image-zoom-popover:popover-open) {
     > figure {
       margin: 0;
 
-      > .image-zoom-trigger,
-      > .image-zoom-trigger > img {
+      > .image-zoom-frame,
+      > .image-zoom-frame > img {
         inline-size: 100%;
       }
 

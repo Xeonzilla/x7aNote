@@ -1,4 +1,4 @@
-{{- /* HTML markup for one image. Expects hook (an image render hook context or cover/context.html) and role ("content" or "cover"). Block images become a figure whose button opens a Popover with the full-size image; inline images stay a bare img. */ -}}
+{{- /* HTML markup for one image. Expects hook (an image render hook context or cover/context.html) and role ("content" or "cover"). Block images become a figure with an always-visible img and an absolutely positioned Popover zoom trigger; inline images stay a bare img. */ -}}
 {{- with partial "render-image/resource.html" .hook -}}
 	{{- $altText := strings.TrimSpace $.hook.PlainText -}}
 	{{- if $.hook.IsBlock -}}
@@ -8,17 +8,13 @@
 		{{- end -}}
 		{{- $zoomID := printf "image-zoom-%s-%d" $.role $.hook.Ordinal -}}
 		<figure>
-			<button
-				class="image-zoom-trigger"
-				type="button"
-				popovertarget="{{ $zoomID }}"
-				aria-label="{{ cond (eq $.role "cover") "放大封面图" (cond $altText (printf "放大图片：%s" $altText) "放大图片") }}">
+			<span class="image-zoom-frame">
 				<img
 					src="{{ .RelPermalink }}"
 					{{- if eq $.role "cover" }}
 						itemprop="image"
 					{{- end }}
-					alt=""
+					alt="{{ if eq $.role "content" }}{{ $.hook.PlainText }}{{ end }}"
 					width="{{ .Width }}"
 					height="{{ .Height }}"
 					{{- if eq $.role "cover" }}
@@ -27,7 +23,12 @@
 						loading="lazy"
 					{{- end }}
 					decoding="async">
-			</button>
+				<button
+					class="image-zoom-trigger"
+					type="button"
+					popovertarget="{{ $zoomID }}"
+					aria-label="{{ cond (eq $.role "cover") "放大封面图" (cond $altText (printf "放大图片：%s" $altText) "放大图片") }}"></button>
+			</span>
 			<div class="image-zoom-popover" id="{{ $zoomID }}" popover>
 				<button
 					class="image-zoom-dismiss"
@@ -38,7 +39,7 @@
 					aria-label="关闭放大图片">
 					<img
 						src="{{ .RelPermalink }}"
-						alt=""
+						alt="{{ if eq $.role "content" }}{{ $.hook.PlainText }}{{ end }}"
 						width="{{ .Width }}"
 						height="{{ .Height }}"
 						loading="lazy"
