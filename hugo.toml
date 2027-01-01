@@ -30,9 +30,6 @@ mediaType = "application/atom+xml"
 baseName = "feed"
 
 [outputFormats.markdown]
-mediaType = "text/markdown"
-baseName = "index"
-isPlainText = true
 ugly = true
 
 [outputs]
