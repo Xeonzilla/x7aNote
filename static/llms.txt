@@ -8,7 +8,7 @@ Use the article index to find posts by title, then read the Markdown text to ans
 
 ### Reading Guide
 
-- The home page, about page, and articles have Markdown versions at `/index.md`, `/about.md`, and `/<post-slug>.md`. For the about page and articles, `/<slug>/index.md` redirects to `/<slug>.md`.
+- Append `index.md` to the canonical URL of the home page, about page, or an article to read its Markdown version (`/index.md`, `/about/index.md`, or `/<post-slug>/index.md`).
 - At the canonical HTML URL of any of these pages, keep the trailing slash and send `Accept: text/markdown`. Use GET for content and HEAD for headers.
 - Article Markdown contains the post itself. Open the HTML page for curated public comments and the message form. Tag pages are HTML only.
 
@@ -21,7 +21,7 @@ Use the article index to find posts by title, then read the Markdown text to ans
 ## Main Pages
 
 - [Article Index](https://xeonzilla.top/index.md): Markdown links to all articles, including recent posts, featured picks, and recent updates.
-- [关于](https://xeonzilla.top/about.md): About the author, contact information, privacy practices, and content licensing.
+- [关于](https://xeonzilla.top/about/index.md): About the author, contact information, privacy practices, and content licensing.
 - [标签](https://xeonzilla.top/tags/): Browse articles by topic (HTML).
 
 ## Machine-Readable Resources

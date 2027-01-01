@@ -1,7 +1,7 @@
 ---
 title: "关于"
 date: 2026-06-24
-lastmod: 2026-12-11
+lastmod: 2027-01-01
 outputs: ["html", "markdown"]
 ---
 
@@ -19,7 +19,7 @@ outputs: ["html", "markdown"]
 
 如果想订阅原创文章的更新，可以使用[Atom Feed](/feed.xml)。首页、关于页和文章页同时提供Markdown版本，供阅读工具、自动化工具和LLM等机器读者使用；站点根目录也有[llms.txt](/llms.txt)，说明站点结构和机器可读资源。
 
-如果你想要获取Markdown版本的页面，可以访问`https://xeonzilla.top/<slug>.md`（首页为`https://xeonzilla.top/index.md`，关于页为`https://xeonzilla.top/about.md`），也可以使用`https://xeonzilla.top/<slug>/index.md`。
+如果你想要获取页面的Markdown版本，只需在URL末尾加上`index.md`。例如，首页为`https://xeonzilla.top/index.md`，关于页为`https://xeonzilla.top/about/index.md`。
 
 ## 写作与辅助工具
 

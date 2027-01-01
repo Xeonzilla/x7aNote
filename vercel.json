@@ -115,14 +115,14 @@
       "continue": true
     },
     {
-      "src": "^/(?:[^.]*|.*/|404\\.html|[^/]+\\.md)$",
+      "src": "^/(?:[^.]*|.*/|404\\.html|(?:[^/]+/)?index\\.md)$",
       "headers": {
         "Link": "</robots.txt>; rel=\"describedby\"; type=\"text/plain\", </sitemap.xml>; rel=\"index\"; type=\"application/xml\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/ai-catalog+json\""
       },
       "continue": true
     },
     {
-      "src": "^/[^/]+\\.md$",
+      "src": "^/(?:[^/]+/)?index\\.md$",
       "headers": {
         "Cache-Control": "public, max-age=0, must-revalidate, s-maxage=86400, stale-while-revalidate=86400",
         "X-Robots-Tag": "noindex"
@@ -130,14 +130,14 @@
       "continue": true
     },
     {
-      "src": "^/(?!index/|tags/|message-sent/)(?:[^/]+/)?$",
+      "src": "^/(?!tags/|message-sent/)(?:[^/]+/)?$",
       "headers": {
         "Vary": "Accept"
       },
       "continue": true
     },
     {
-      "src": "^/$",
+      "src": "^/(?!tags/|message-sent/)((?:[^/]+/)?)$",
       "methods": ["GET", "HEAD"],
       "has": [
         {
@@ -146,20 +146,7 @@
           "value": "^\\s*text/markdown\\s*(?:;\\s*q=1(?:\\.0{0,3})?\\s*)?(?:,.*)?$"
         }
       ],
-      "dest": "/index.md",
-      "continue": true
-    },
-    {
-      "src": "^/(?!index/|tags/|message-sent/)([^/]+)/$",
-      "methods": ["GET", "HEAD"],
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": "^\\s*text/markdown\\s*(?:;\\s*q=1(?:\\.0{0,3})?\\s*)?(?:,.*)?$"
-        }
-      ],
-      "dest": "/$1.md",
+      "dest": "/$1index.md",
       "continue": true
     }
   ],
@@ -175,8 +162,8 @@
       "statusCode": 308
     },
     {
-      "destination": "/:slug.md",
-      "source": "/:slug((?!(?:tags|message-sent)/)[^/]+)/index.md",
+      "destination": "/:slug/index.md",
+      "source": "/:slug((?!(?:index|tags|message-sent)\\.md$)[^/]+).md",
       "statusCode": 308
     },
     {

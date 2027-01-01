@@ -29,9 +29,6 @@ suffixes = ["xml"]
 mediaType = "application/atom+xml"
 baseName = "feed"
 
-[outputFormats.markdown]
-ugly = true
-
 [outputs]
 home = ["html", "feed", "markdown"]
 
